@@ -22,6 +22,44 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   rail.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); move(d); } };
 }
 
+/* ---------- one ground colour, melting from section to section ---------- */
+{
+  // Mixed in OKLab, so the colours in between stay clean.
+  const lin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4, gam = c => Math.round(255 * Math.min(1, Math.max(0, c <= .0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - .055)));
+  const lab = ([r, g, b]) => { [r, g, b] = [r, g, b].map(lin); const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b); return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s]; };
+  const rgb = ([L, a, b]) => { const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3; return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map(gam); };
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), ease = t => t * t * (3 - 2 * t);
+  const parts = $$('header.hero, main section, footer.end').map(el => ({ el, c: lab(getComputedStyle(el).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(Number)) }));
+  const root = document.documentElement, ground = $('#ground'), VIA = { 'hero>skills': [92, 76, 226], 'green>clay': [92, 28, 62], 'ink>end': [198, 78, 28] };
+  const kind = el => ['hero', 'skills', 'green', 'clay', 'blue', 'end'].find(k => el.classList.contains(k)) || 'ink';
+  for (const k in VIA) VIA[k] = lab(VIA[k]);
+  let was = '';
+  const paint = () => {
+    const vh = innerHeight; let c = parts[0].c;
+    for (let i = 1; i < parts.length; i++) {
+      const p = Math.min(1, (vh * .9 - parts[i].el.getBoundingClientRect().top) / (vh * .75)); if (p <= 0) break;
+      const t = ease(p), a = parts[i - 1].c, b = parts[i].c;
+      // Some pairs would pass through grey or brown, so they go by way of a cleaner colour.
+      const via = VIA[kind(parts[i - 1].el) + '>' + kind(parts[i].el)];
+      c = via ? (t < .5 ? mix(a, via, t * 2) : mix(via, b, t * 2 - 1)) : mix(a, b, t);
+    }
+    const v = rgb(c), css = `rgb(${v})`; if (css === was) return; was = css;
+    const [R, G, B] = v.map(lin), dark = .2126 * R + .7152 * G + .0722 * B < .2;
+    ground.style.background = css; root.style.background = css; root.style.setProperty('--ground', css);
+    root.style.setProperty('--fg', dark ? '#fff' : '#15130c');
+    root.style.setProperty('--hi', dark ? '#f7b52c' : '#15130c');
+  };
+  root.classList.add('flow');
+  addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint);
+  const tall = new ResizeObserver(paint); tall.observe(document.body); paint();
+}
+
+/* ---------- skills: pick a layer, its slab slides out ---------- */
+{
+  const all = $$('#layers button'), pick = b => { all.forEach(x => x.setAttribute('aria-pressed', x === b)); BLOCKS.lift(all.indexOf(b)); };
+  all.forEach(b => { b.onclick = () => pick(b); b.onpointerenter = e => e.pointerType === 'mouse' && pick(b); b.onfocus = () => pick(b); });
+}
+
 /* ---------- E-Adat: the auction ---------- */
 {
   const T = {
@@ -61,7 +99,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sell = () => {
     if (!lots[open].rate) { $('#err').textContent = T[L].err; $('#rate').focus(); return; }
     lots[open].sold = 1; order.push(open); newest = open; open = lots.findIndex(l => !l.sold);
-    drawLots(); drawTray(); newest = -1; GRAIN.kick(1.9);
+    drawLots(); drawTray(); newest = -1; BLOCKS.kick(1.9);
   };
   $('#lots').addEventListener('keydown', e => { if (e.target.id === 'rate' && e.key === 'Enter') sell(); });
   $('#lots').addEventListener('click', e => {
@@ -166,7 +204,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     if (!seen || (calm && state !== 'run')) return;
     u += dt / (state === 'run' ? 1.5 : 2.6);
-    if (u >= 1) { u -= 1; if (state === 'run') { rep++; GRAIN.kick(.35); if (rep >= val.reps) { state = 'idle'; done++; rep = 0; GRAIN.kick(1.6); } arcs(); label(); } }
+    if (u >= 1) { u -= 1; if (state === 'run') { rep++; BLOCKS.kick(.35); if (rep >= val.reps) { state = 'idle'; done++; rep = 0; BLOCKS.kick(1.6); } arcs(); label(); } }
     paint();
   };
   arcs(); label(); requestAnimationFrame(tick);
