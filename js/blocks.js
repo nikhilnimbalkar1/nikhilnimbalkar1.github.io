@@ -42,6 +42,26 @@
     });
   };
 
+  // A laptop and a phone, both with something running on them.
+  const screens = () => solid(72, 44, 40, .1, (x, y, z) => {
+    const u = x - 54, p = y - 1;
+    if (z > 32 && z < 36 && u >= 0 && u < 17 && p >= 0 && p < 32) {
+      if (z < 35 || u < 1 || u > 15 || p < 1 || p > 30) return 0;
+      if (p > 24) return 1;
+      if (p > 2 && p < 7 && u > 2 && u < 14) return 4;
+      if (p > 8 && p < 23 && (p - 9) % 5 < 3 && u > 2 && u < 14) return u < 6 ? 2 : u > 6 ? 3 : 5;
+      return 5;
+    }
+    if (x > 59) return -1;
+    if (y < 3) return z < 3 ? -1 : y === 2 && z > 7 && z < 21 && x > 4 && x < 55 ? ((x % 3) && (z % 3) ? 5 : 0) : 0;
+    if (z > 2 || y < 4) return -1;
+    if (z < 2 || x < 2 || x > 57 || y < 6 || y > 41) return 0;
+    if (x < 12) return y > 35 ? 2 : y > 14 && y < 33 && (y - 15) % 5 < 2 && x > 3 && x < 10 ? 5 : 3;
+    if (y > 35) return y > 37 && y < 40 && x > 14 && x < 34 ? 0 : 5;
+    const bar = Math.floor((x - 15) / 7), v = (x - 15) % 7;
+    return x > 14 && bar < 6 && v < 5 && y > 8 && y < 9 + [9, 14, 11, 18, 16, 24][bar] ? [4, 1, 4, 2, 4, 1][bar] : 5;
+  });
+
   // Three account books, one on another.
   const books = () => {
     const W = 46, D = 34, T = 9, off = [[0, 0], [5, 3], [2, 6]];
@@ -84,13 +104,6 @@
     if (z > 6 && (Math.abs(y - flap) < 1.1 || (y < 15 && Math.abs(y - fold) < 1.1))) return 1;
     return 0;
   });
-
-  // Six slabs, one per layer of the job. The colour is also the layer's number.
-  const stack = () => {
-    const out = [];
-    for (let i = 0; i < 6; i++) for (const c of solid(44, 3, 32, .1, (x, y, z) => (x < 2 || x > 41) && (z < 2 || z > 29) ? -1 : i)) { c[1] += (2.5 - i) * .92; out.push(c); }
-    out.w = 4.4; out.h = 6.2; return out;
-  };
 
   const loose = () => {
     const out = Array.from({ length: small ? 90 : 170 }, () => [rnd(-1, 1), rnd(-1, 1), rnd(-9, -2), rnd(.12, .3), Math.floor(rnd(6))]);
@@ -180,12 +193,11 @@
   let W = 1, H = 1, wide = true; // half the view's width and height at z = 0
   const side = (o, k = 1) => wide
     ? { x: W * .48, y: H * .04, s: Math.min(W * .9 / o.w, H * 1.5 / o.h) * k }
-    : { x: 0, y: H * .63, s: Math.min(W * 1.5 / o.w, H * .58 / o.h) * k };
+    : { x: 0, y: H * .56, s: Math.min(W * 1.4 / o.w, H * .5 / o.h) * k };
   const num = '900 expanded $px "Mona Sans"';
   const SHAPES = {
-    name: { make: () => text('Nikhil', num, small ? 92 : 128, 10, small ? 5 : 7), pal: pal(INK, CORAL, GOLD, VIOLET, GREEN, SKY), sway: .07, hot: 1,
-      at: o => wide ? { x: 0, y: H * .47, s: Math.min(W * 1.76 / 10, H * .84 / o.h) } : { x: 0, y: H * .62, s: W * 1.8 / 10 } },
-    stack: { make: stack, pal: pal(CORAL, GOLD, SKY, VIOLET, WHITE, GREEN), sway: .16, yaw: -.62, pitch: .42, layers: 1, at: o => side(o, .8) },
+    screens: { make: screens, pal: pal(INK, CORAL, GOLD, VIOLET, GREEN, '#ffffff'), sway: .16, yaw: -.36, pitch: .2,
+      at: o => wide ? { x: W * .47, y: H * .06, s: Math.min(W * .76 / o.w, H * 1.3 / o.h) } : { x: 0, y: H * .6, s: Math.min(W * 1.45 / o.w, H * .56 / o.h) } },
     books: { make: books, pal: pal(WHITE, GOLD, CORAL, '#7fd4a4', '#d8d2c0', INK), sway: .22, yaw: -.55, pitch: .6, at: o => side(o, wide ? .8 : .84) },
     dumbbell: { make: dumbbell, pal: pal('#fff3e2', INK, GOLD, SKY, GREEN, VIOLET), sway: .4, yaw: .35, roll: .42, pitch: .25, at: o => side(o, .95) },
     house: { make: house, pal: pal(WHITE, GOLD, CORAL, SKY, '#3fb27c', '#c9583c'), sway: .3, yaw: -.5, pitch: .34, at: o => side(o, wide ? .73 : .9) },
@@ -197,7 +209,7 @@
 
   let stops = [], vaos = [], N = 0;
   const boot = async () => {
-    try { await document.fonts.load('900 expanded 40px "Mona Sans"', 'Nikhil'); } catch {}
+    try { await document.fonts.load('900 expanded 40px "Mona Sans"', '2025'); } catch {}
     const made = {}, get = k => made[k] ??= { k, o: SHAPES[k].make(), ...SHAPES[k] };
     const els = [...document.querySelectorAll('[data-shape]')];
     stops = [{ ...get('loose'), el: null }, ...els.map(el => ({ ...get(el.dataset.shape), el }))];
@@ -221,6 +233,7 @@
       vaos.push(vao);
     }
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+    for (const s of stops) { const box = s.el?.querySelector('.side'); s.across = 0; if (box) box.addEventListener('scroll', () => s.across = box.scrollLeft / box.clientWidth, { passive: true }); }
     resize(); start = performance.now(); requestAnimationFrame(frame);
   };
 
@@ -266,7 +279,7 @@
     const place = (s, l, r, f) => {
       // An object belongs to its section and rides up with it as it scrolls away.
       const p = s.at(s.o), lean = still ? 0 : ptr.x / W * .25, gone = s.el ? (y - s.top) / vh * 2 * H : 0;
-      gl.uniform4f(l, p.x, p.y + (gone > 0 ? gone : wide ? gone * .25 : gone), 0, p.s);
+      gl.uniform4f(l, p.x - (s.across || 0) * 2 * W, p.y + (gone > 0 ? gone : wide ? gone * .25 : gone), 0, p.s);
       gl.uniform4f(r, (s.yaw || 0) + (s.sway || 0) * Math.sin(time * .5) + lean, s.roll || 0, (s.pitch || 0) - (still ? 0 : ptr.y / H * .1), s.loose ? 1 : 0);
       gl.uniform3f(f, s.dim || 1, s.layers || 0, s.hot || 0);
     };

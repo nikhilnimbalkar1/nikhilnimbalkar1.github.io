@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Nimbalkar, software engineer</title>
-<meta name="claude:search" content="Interactive personal portfolio and resume of a software engineer who works on every layer, from product and design to release. 3D building blocks rebuild themselves into a name, six stacked layers, account books, a dumbbell, a house, years and an envelope as you scroll. Three apps each open with the need behind them and can be used in the page: an auction, a workout and food log, and a loan curve.">
+<meta name="claude:search" content="Interactive personal portfolio and resume of a software engineer who works on every layer, from product and design to release. Three apps each have one sideways section with the need behind them and a part to try: an auction, a workout and food log, and a loan curve. Work projects show one line and open for the detail. 3D building blocks rebuild themselves into a new object for each section.">
 <meta name="description" content="Software engineer in Pune. Three apps, the need behind each one, and a working piece of all three.">
 <meta property="og:title" content="Nikhil Nimbalkar, software engineer">
 <meta property="og:description" content="Three apps, the need behind each one, and a working piece of all three.">
@@ -43,7 +43,6 @@ section{overflow-x:clip}
 .green{background:var(--green)}.clay{background:var(--clay)}.blue{background:var(--blue)}.ink{background:var(--ink)}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:6px 26px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--p,var(--gold));color:var(--pt,var(--ink));transition:transform .2s}
 .pill:hover{transform:scale(1.04)}.pill:active{transform:scale(.97)}
-.nm{display:none}.nogl .nm{display:block;font-size:22vw;font-weight:900;line-height:.9;letter-spacing:-.05em}
 @media(max-width:860px){.half{width:100%}.shape{align-items:end;padding-block:36vh 100px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -54,84 +53,71 @@ section{overflow-x:clip}
 
 <style>
 .dock{position:fixed;z-index:5;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:99px;background:var(--ink);box-shadow:0 8px 30px #0005,0 0 0 1px #ffffff26;max-width:calc(100% - 20px);font-size:15px;font-weight:650}
-.dock a{padding:10px 17px;border-radius:99px;text-decoration:none;color:#fff;white-space:nowrap;transition:background .25s,color .25s}
+.dock a{flex:none;padding:10px 17px;border-radius:99px;text-decoration:none;color:#fff;white-space:nowrap;transition:background .25s,color .25s}
 .dock a:hover{background:#ffffff1f}.dock a[aria-current]{background:var(--gold);color:var(--ink)}
-@media(max-width:560px){.dock{font-size:13px;overflow-x:auto;scrollbar-width:none}.dock a{padding:11px 8.5px}}
+#on{position:fixed;z-index:5;right:max(20px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:var(--gold);color:var(--ink);box-shadow:0 8px 30px #0004;display:grid;place-items:center;transition:transform .2s,background .3s,color .3s}
+#on:hover{transform:scale(1.07)}#on:active{transform:scale(.95)}#on svg{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#on[data-way=down] svg{transform:rotate(90deg)}#on[data-way=up] svg{transform:rotate(-90deg)}#on[data-way=up]{background:var(--ink);color:#fff}
+@media(max-width:760px){.dock{left:12px;transform:none;max-width:calc(100% - 88px);overflow-x:auto;scrollbar-width:none;font-size:14px}.dock a{padding:11px 13px}#on{right:12px;width:52px;height:52px}}
 </style>
-<nav class="dock" aria-label="Sections"><a href="#skills">Skills</a><a href="#eadat">E-Adat</a><a href="#fittrack">FitTrack</a><a href="#loanly">Loanly</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<nav class="dock" aria-label="Sections"><a href="#eadat">E-Adat</a><a href="#fittrack">FitTrack</a><a href="#loanly">Loanly</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<button id="on" data-way="down" aria-label="Next section"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h18M14 5l8 8-8 8"/></svg></button>
 
 <style>
-.hero{align-items:end!important;padding-bottom:clamp(104px,15vh,150px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 64px;align-items:end}
-.hero h1{font-size:clamp(38px,5vw,74px);font-weight:850;font-stretch:112%;line-height:.96;letter-spacing:-.035em;text-wrap:balance}
-.hero .lead{margin-bottom:22px}
+.hero{padding-block:32px 104px}
+.hero .half{width:min(52%,680px)}
+.hero h1{font-size:clamp(38px,min(5.2vw,9.2vh),82px);font-weight:850;font-stretch:112%;line-height:.96;letter-spacing:-.035em;text-wrap:balance}
+.hero .lead{margin:min(24px,2.6vh) 0 min(26px,3vh)}
 .white{background:#fff;color:var(--ink)}.hero .pill{--p:var(--ink);--pt:#fff}.flow .hero .pill,.flow .end .pill{--p:var(--fg);--pt:var(--ground,#fff)}
-.nm{grid-column:1/-1}
-.past{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;text-decoration:none;font-weight:650;font-size:16px}
-.past span{margin-right:8px}
+.nm{font-size:clamp(20px,1.7vw,25px);font-weight:750;letter-spacing:-.015em;margin-bottom:18px}
+.past{margin-top:min(44px,4.4vh);display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;text-decoration:none;font-weight:650;font-size:16px}
+.past span{flex-basis:100%}
 .past i{font-style:normal;display:inline-flex;align-items:center;height:46px;padding:9px 14px;border-radius:13px;background:#fff;color:#15130c;box-shadow:inset 0 0 0 1.5px #15130c1f;font-weight:750;font-size:17px;letter-spacing:-.01em}
 .past img{display:block;height:100%;width:auto}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);gap:18px}.past{gap:7px;font-size:15px}.past span{flex-basis:100%}.past i{height:40px;padding:8px 11px;font-size:15px}.hero .lead{margin-bottom:16px}}
+@media(max-width:860px){.hero{align-items:end;padding-block:37vh 88px}.hero .np{display:none}.hero .half{width:100%}.nm{margin-bottom:10px}.past{margin-top:22px;gap:7px;font-size:15px}.past i{height:36px;padding:8px 8px;font-size:13px;border-radius:10px}.past{gap:6px!important}.past img{max-width:62px;object-fit:contain}.hero .lead{margin:14px 0 16px}}
 </style>
-<header class="tall hero white" data-shape="name">
-  <div class="in">
-    <p class="nm">Nikhil</p>
-    <h1><span class="sr">Nikhil Nimbalkar. </span>I build software from the first need to the final release.</h1>
-    <div><p class="lead">Software engineer, six years in. I plan, design, code, test and ship.<span class="np"> Here are three apps I made, why each one exists, and a piece of each to try.</span></p><a class="pill" href="#eadat">See what I built</a></div>
+<header class="tall hero white" data-shape="screens">
+  <div class="in"><div class="half">
+    <p class="nm">Nikhil Nimbalkar</p>
+    <h1>I build software from the first need to the final release.</h1>
+    <p class="lead">Software engineer, six years in. I work across backend systems, data pipelines, web, mobile and AI tooling.<span class="np"> Below are three apps of mine to try.</span></p><a class="pill" href="#eadat">See what I built</a>
     <a class="past" href="#work"><span>Worked at</span><i><img src="img/logo-infocusp.png" alt="Infocusp"></i><i><img src="img/logo-fynd.png" alt="Fynd"></i><i>Koko Networks</i><i><img src="img/logo-xoriant.png" alt="Xoriant"></i></a>
-  </div>
+  </div></div>
 </header>
 <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
 
 <style>
 .shape .lead{margin-top:26px}
 .why{margin:30px 0 0;display:grid;gap:20px;max-width:35em}
-.why dt{font-size:16px;font-weight:750;color:var(--hi);margin-bottom:3px}
-.why dd{font-size:18px;line-height:1.45;text-wrap:pretty}
-.why .need dd{font-size:clamp(21px,2vw,27px);line-height:1.3;font-weight:650;letter-spacing:-.01em}
+.why p{font-size:18px;line-height:1.5;text-wrap:pretty}
+.why .need{font-size:clamp(21px,2vw,27px);line-height:1.3;font-weight:650;letter-spacing:-.01em}
+.tags{display:flex;flex-wrap:wrap;gap:7px}.tags li{padding:4px 12px;border-radius:9px;background:var(--wash);font-size:15.5px;font-weight:650}
 .go-to{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.pill.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px color-mix(in srgb,currentColor 55%,transparent)}
-@media(max-width:860px){.why{gap:15px;margin-top:20px}.why dd{font-size:17px}.go-to{margin-top:20px}.go-to .pill{padding-inline:20px;font-size:16px}}
+@media(max-width:860px){.why{gap:15px;margin-top:20px}.why p{font-size:17px}.why .need{font-size:21px}.go-to{margin-top:20px}.go-to .pill{padding-inline:20px;font-size:16px}}
 </style>
 <main>
 <style>
-.skills h2{font-size:clamp(44px,6vw,88px)}
-.layers{margin-top:26px}
-.layers button{width:100%;text-align:left;display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 20px;padding:14px 0 14px 18px;border-top:2px solid var(--line);border-left:6px solid transparent;transition:border-color .25s,background .25s}
-.layers b{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
-.layers span{font-size:16px;line-height:1.42;color:var(--soft)}
-.layers button[aria-pressed=true]{border-left-color:var(--c);background:color-mix(in srgb,var(--fg) 7%,transparent)}
-.layers button[aria-pressed=true] b{color:var(--c)}
-@media(min-width:861px){.skills .half{width:min(54%,700px)}}
-@media(max-width:860px){.layers button{grid-template-columns:minmax(0,1fr);padding-block:12px}}
+/* A project is one section. Its parts sit side by side. */
+.proj{position:relative}
+.parts{position:absolute;z-index:4;top:18px;left:0;right:0;width:min(1280px,100% - clamp(32px,8vw,120px));margin-inline:auto;display:flex}
+.parts .seg button{color:var(--fg);white-space:nowrap}.parts .seg button[aria-pressed=true]{color:var(--ink)}
+.side{position:relative;z-index:2;display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.side::-webkit-scrollbar{display:none}
+.part{flex:0 0 100%;min-height:100vh;min-height:100svh;display:grid;align-content:center;scroll-snap-align:start;scroll-snap-stop:always;padding-block:88px 104px}
+.part header{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;margin-bottom:clamp(16px,2.4vh,28px)}
+.part h3{font-size:clamp(26px,2.9vw,40px)}
+@media(max-width:860px){.part{align-content:start;padding-block:84px 96px}.part.first{align-content:end;padding-top:38vh}.parts .seg button{padding-inline:15px;font-size:15px}}
 </style>
-<section class="tall shape ink skills" id="skills" data-shape="stack">
-  <div class="in"><div class="half">
-    <h2>Every layer</h2>
-    <div class="layers" id="layers">
-      <button style="--c:#ff8a6b" aria-pressed="true"><b>Product</b><span>I start from who needs it. E-Adat fits six job roles in a firm. Loanly had a full spec before any code.</span></button>
-      <button style="--c:#f7b52c" aria-pressed="false"><b>Design</b><span>Plain words and big buttons in English and Marathi for <span class="nb">E-Adat</span>. FitTrack has its own look, colours and motion.</span></button>
-      <button style="--c:#4fb8ec" aria-pressed="false"><b>Web and mobile</b><span>React on the web. Kotlin with Jetpack Compose, and React Native, on Android.</span></button>
-      <button style="--c:#a197ff" aria-pressed="false"><b>Backend and data</b><span>Django, FastAPI and PostgreSQL. At Koko, I designed the payment gateway.</span></button>
-      <button style="--c:#fffdf7" aria-pressed="false"><b>AI</b><span>FitTrack estimates a meal from a photo with Gemini, and tries another model when one is busy.</span></button>
-      <button style="--c:#4cc78f" aria-pressed="false"><b>Testing and release</b><span>About 1,200 automated tests on E-Adat. A new version goes live only after its checks pass.</span></button>
-    </div>
-  </div></div>
-</section>
-<section class="tall shape green" id="eadat" data-shape="books">
-  <div class="in"><div class="half">
+<section class="proj green" id="eadat" data-shape="books">
+  <div class="parts"><div class="seg" role="group" aria-label="Parts of this project"><button aria-pressed="true" data-part="0">Why</button><button aria-pressed="false" data-part="1">Try the auction</button><button aria-pressed="false" data-part="2">Screens</button></div></div>
+  <div class="side">
+  <div class="part first"><div class="in"><div class="half">
     <h2>E-Adat</h2>
-    <dl class="why">
-      <div class="need"><dt>The need</dt><dd>A grain market firm writes every deal three times: in the receipt book, on the rate list, then in Tally at the end of the day.</dd></div>
-      <div><dt>What I built</dt><dd>One place to weigh, auction, bill and pay. Someone types the rate once, and both sides’ bills follow.</dd></div>
-      <div><dt>What it took</dt><dd>User flows, a Django API, double-entry accounts, a React app in two languages, bills on WhatsApp, and hosting.</dd></div>
-    </dl>
-    <div class="go-to"><a class="pill" href="https://eadat-sg.onrender.com">Open the live app</a><a class="pill line" href="#auction">Try the auction</a></div>
-  </div></div>
-</section>
+    <div class="why"><p class="need">A grain market firm wrote every deal three times: in the receipt book, on the rate list, then again in Tally.</p><p>I built one system for the whole day, from weighing to payment. Type a rate at the auction and it prices the farmer’s bill and the buyer’s bill together. Behind it sit a double-entry ledger, six job roles, and a Tally export you can import twice without doubling anything.</p><ul class="tags" aria-label="Built with"><li>Django REST</li><li>PostgreSQL</li><li>React</li><li>WhatsApp Cloud API</li><li>Docker</li></ul></div>
+    <div class="go-to"><a class="pill" href="https://eadat-sg.onrender.com">Open the live app</a><button class="pill line" data-part="1">Try the auction</button></div>
+  </div></div></div>
 
 <style>
-.demo{padding-block:clamp(48px,6vw,84px) clamp(70px,11vw,150px)}
-.demo header{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:clamp(22px,3vw,40px)}
 .card{background:var(--paper);color:#1b1c17;border-radius:clamp(22px,2.6vw,36px);box-shadow:0 30px 80px #0004}
 .seg{display:inline-flex;padding:4px;border-radius:99px;background:var(--wash)}
 .seg button{min-height:44px;padding:4px 20px;border-radius:99px;font-weight:650}
@@ -154,7 +140,7 @@ section{overflow-x:clip}
 .chips button[aria-pressed=true]{border-color:#1f5135;background:#1f5135;color:#fff}
 .sell{min-height:58px;border-radius:16px;background:#1f5135;color:#fff;font-size:20px;font-weight:750}
 .sell:hover{background:#174029}.err{color:#b3261e;font-weight:600;font-size:15px}
-.tray{background:#e6e0cf;padding:clamp(18px,2.6vw,36px);position:relative;display:flex;flex-direction:column;min-height:520px}
+.tray{background:#e6e0cf;padding:clamp(18px,2.6vw,36px);position:relative;display:flex;flex-direction:column;min-height:min(500px,62vh)}
 .tray>p{margin:auto;text-align:center;color:#6b6552;max-width:15em;font-size:18px}
 .stack{position:relative;flex:1}
 .bill{position:absolute;left:0;right:0;margin-inline:auto;width:min(94%,390px);background:#fffef9;padding:20px 22px 24px;font-size:15.5px;box-shadow:0 10px 24px #4a412533;transform:translateY(var(--y)) rotate(var(--r));animation:drop .7s cubic-bezier(.2,1.2,.3,1) both;animation-delay:var(--d,0s);clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),95% 100%,90% calc(100% - 7px),85% 100%,80% calc(100% - 7px),75% 100%,70% calc(100% - 7px),65% 100%,60% calc(100% - 7px),55% 100%,50% calc(100% - 7px),45% 100%,40% calc(100% - 7px),35% 100%,30% calc(100% - 7px),25% 100%,20% calc(100% - 7px),15% 100%,10% calc(100% - 7px),5% 100%,0 calc(100% - 7px))}
@@ -168,52 +154,41 @@ section{overflow-x:clip}
 .note{font-size:14.5px;opacity:.8;margin-top:16px}
 @media(max-width:860px){.adat{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="demo green" id="auction" data-shape="loose">
-  <div class="in">
+<div class="part demo" id="auction"><div class="in">
     <header><h3 id="ask">Three lots are waiting. Name a rate.</h3>
       <div class="seg" role="group" aria-label="Language" id="lang"><button aria-pressed="true" data-l="en">English</button><button aria-pressed="false" data-l="mr" lang="mr">मराठी</button></div></header>
     <div class="card adat"><div class="lots" id="lots"></div><div class="tray" id="tray"></div></div>
     <p class="note">Sample names and lots.</p>
 
-    <style>
-    .reel{margin-top:clamp(56px,8vw,110px)}
-    .reel header{margin-bottom:22px}
-    .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
-    .rail::-webkit-scrollbar{display:none}
-    .rail img{display:block;flex:none;width:min(88%,980px);height:auto;border-radius:18px;scroll-snap-align:start}
-    .arrows{display:flex;gap:8px}.arrows button{width:52px;height:52px;border-radius:50%;background:var(--wash)}.arrows button:hover{background:var(--line)}
-    .arrows svg{display:block;margin:auto}
-    </style>
-    <div class="reel">
-      <header><h3>And the real one</h3><div class="arrows"><button id="prev" aria-label="Previous screen"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l-7 7 7 7"/></svg></button><button id="next" aria-label="Next screen"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l7 7-7 7"/></svg></button></div></header>
-      <div class="rail" id="rail" tabindex="0" aria-label="Screens from E-Adat">
-        <img src="img/home.webp" width="1280" height="800" alt="Home, with the day's money, totals and charts">
-        <img src="img/auction.webp" width="1280" height="800" alt="The auction, with a wheat lot being priced">
-        <img src="img/marathi.webp" width="1280" height="800" alt="Home in Marathi">
-        <img src="img/statement.webp" width="1280" height="800" alt="A party's running statement">
-        <img src="img/daybook.webp" width="1280" height="800" alt="The daybook, listing the day's bills and payments">
-      </div>
-    </div>
+  </div></div>
+  <style>
+  .shots{position:relative;aspect-ratio:1.6;width:min(100%,calc((100svh - 300px)*1.6));margin-inline:auto}
+  .shots img{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;box-shadow:0 14px 40px #0004;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  .shots img.on{opacity:1;visibility:visible}
+  #pick{flex-wrap:wrap;border-radius:26px}
+  @media(max-width:860px){.shots{width:100%}#pick button{padding-inline:14px;font-size:15px}}
+  </style>
+  <div class="part demo"><div class="in">
+    <header><h3>The real one</h3><div class="seg" role="group" aria-label="Screens" id="pick"><button aria-pressed="true">Home</button><button aria-pressed="false">Auction</button><button aria-pressed="false">Marathi</button><button aria-pressed="false">Statement</button><button aria-pressed="false">Daybook</button></div></header>
+    <div class="shots" id="shots"><img src="img/home.webp" width="1280" height="800" alt="Home, with the day's money, totals and charts" class=on><img src="img/auction.webp" width="1280" height="800" alt="The auction, with a lot being priced"><img src="img/marathi.webp" width="1280" height="800" alt="Home in Marathi"><img src="img/statement.webp" width="1280" height="800" alt="A party's running statement"><img src="img/daybook.webp" width="1280" height="800" alt="The daybook, listing the day's bills and payments"></div>
+  </div></div>
   </div>
 </section>
 
-<section class="tall shape clay" id="fittrack" data-shape="dumbbell">
-  <div class="in"><div class="half">
+<section class="proj clay" id="fittrack" data-shape="dumbbell">
+  <div class="parts"><div class="seg" role="group" aria-label="Parts of this project"><button aria-pressed="true" data-part="0">Why</button><button aria-pressed="false" data-part="1">Do a set</button><button aria-pressed="false" data-part="2">Log a meal</button></div></div>
+  <div class="side">
+  <div class="part first"><div class="in"><div class="half">
     <h2>FitTrack</h2>
-    <dl class="why">
-      <div class="need"><dt>The need</dt><dd>I kept forgetting which workout came next. I also wanted my training and my food in one app, with the data kept on my phone.</dd></div>
-      <div><dt>What I built</dt><dd>An app that puts the next exercise on the home screen, times sets and rests, and reads a meal typed in plain words.</dd></div>
-      <div><dt>What it took</dt><dd>Visual design, Android in Kotlin, moving figures for 887 exercises, an offline food search, AI estimates and automatic releases.</dd></div>
-    </dl>
-    <div class="go-to"><a class="pill" href="https://github.com/nikhilnimbalkar1/fit-track/releases/latest">Download the app</a><a class="pill line" href="https://github.com/nikhilnimbalkar1/fit-track">Code on GitHub</a></div>
-  </div></div>
-</section>
+    <div class="why"><p class="need">I kept forgetting which workout came next. I also wanted my training and my food in one app, with the data kept on my phone.</p><p>I built an Android app that opens on the next exercise and times every set and rest. Type “2 rotis and dal” and it works out the calories on the phone itself. A meal photo goes to Gemini, and when one model is busy it tries another.</p><ul class="tags" aria-label="Built with"><li>Kotlin</li><li>Jetpack Compose</li><li>Gemini</li></ul></div>
+    <div class="go-to"><a class="pill" href="https://github.com/nikhilnimbalkar1/fit-track/releases/latest">Download the app</a><a class="pill line" href="https://github.com/nikhilnimbalkar1/fit-track">Code on GitHub</a><button class="pill line" data-part="1">Try it here</button></div>
+  </div></div></div>
 
 <style>
-.fit{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.fit{max-width:860px;margin-inline:auto}
 .gym{background:#e2ecdf;padding:clamp(18px,2.4vw,34px);display:grid;grid-template-rows:auto 1fr auto;gap:14px}
 .gym .chips button{border-color:#b7cbb2;background:none}.gym .chips button[aria-pressed=true]{background:#1f5c38;border-color:#1f5c38}
-.ring{position:relative;width:min(100%,430px);aspect-ratio:1;margin:auto}
+.ring{position:relative;width:min(100%,430px,44vh);aspect-ratio:1;margin:auto}
 .ring canvas,.ring svg{position:absolute;inset:0;width:100%;height:100%}
 .ring svg path{fill:none;stroke-width:3.4;stroke-linecap:round;stroke:#bfd0ba;transition:stroke .3s}
 .ring svg path.done{stroke:#1b1c17}.ring svg path.now{stroke:#1f5c38}
@@ -222,7 +197,7 @@ section{overflow-x:clip}
 .step div{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;background:#fff;border-radius:16px;height:58px}
 .step button{height:58px;font-size:25px;font-weight:600}.step output{text-align:center;font-size:23px;font-weight:800}
 .go .sell{background:#1f5c38}
-.eat{padding:clamp(18px,2.4vw,34px);display:flex;flex-direction:column;gap:16px}
+.eat{min-height:min(520px,60vh);padding:clamp(18px,2.4vw,34px);display:flex;flex-direction:column;gap:16px}
 .eat label{font-size:clamp(23px,2vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .eat input{width:100%;height:60px;border-radius:16px;border:2px solid #d5cba9;background:#fff;padding:0 18px;font-size:18px;font-weight:600}
 .eat input:focus{border-color:#8f5c07;outline:0}
@@ -233,13 +208,11 @@ section{overflow-x:clip}
 .tot{margin-top:auto;background:#f5e2b8;border-radius:20px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:end;justify-content:space-between}
 .tot strong{font-size:54px;font-weight:900;line-height:.95;letter-spacing:-.04em}.tot strong+span{font-weight:650;margin-left:6px}
 .tot dl{display:flex;gap:18px}.tot dt{font-size:14px}.tot dd{font-weight:800;font-size:18px}
-@media(max-width:860px){.fit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.card,.shots img{box-shadow:0 8px 14px #0002}}
 @media(max-width:480px){.go{grid-template-columns:1fr 1fr}.go .sell{grid-column:1/-1}}
 </style>
-<section class="demo clay" data-shape="loose">
-  <div class="in">
-    <header><h3>Do a set, then log lunch.</h3></header>
-    <div class="fit">
+<div class="part demo"><div class="in"><div class="fit">
+    <header><h3>Pick a move and start a set.</h3></header>
       <div class="card gym">
         <div class="chips" id="moves" role="group" aria-label="Exercise"></div>
         <div class="ring"><svg viewBox="0 0 100 100" id="arcs" aria-hidden="true"></svg><canvas id="fig" role="img" aria-label="A figure doing the chosen exercise"></canvas></div>
@@ -249,6 +222,9 @@ section{overflow-x:clip}
           <button class="sell" id="set">Start set 1</button>
         </div>
       </div>
+  </div></div></div>
+  <div class="part demo"><div class="in"><div class="fit">
+    <header><h3>Type a meal the way you’d say it.</h3></header>
       <div class="card eat">
         <label for="food">What did you eat?</label>
         <input id="food" autocomplete="off" spellcheck="false" value="2 rotis, dal and a bowl of curd">
@@ -256,28 +232,25 @@ section{overflow-x:clip}
         <ul id="ate"></ul>
         <div class="tot"><div><strong id="kcal">0</strong><span>kcal</span></div><dl id="macro"></dl></div>
       </div>
-    </div>
+  </div></div></div>
   </div>
 </section>
 
-<section class="tall shape blue" id="loanly" data-shape="house">
-  <div class="in"><div class="half">
+<section class="proj blue" id="loanly" data-shape="house">
+  <div class="parts"><div class="seg" role="group" aria-label="Parts of this project"><button aria-pressed="true" data-part="0">Why</button><button aria-pressed="false" data-part="1">Try the curve</button></div></div>
+  <div class="side">
+  <div class="part first"><div class="in"><div class="half">
     <h2>Loanly</h2>
-    <dl class="why">
-      <div class="need"><dt>The need</dt><dd>A home loan can arrive in stages, and its rate can change. The statement shows a balance, not what paying extra saves.</dd></div>
-      <div><dt>What I built</dt><dd>An app that replays every payment and rate change, then shows the finish date and the interest saved.</dd></div>
-      <div><dt>What it took</dt><dd>A written spec, the loan maths, a React Native app, charts, home screen widgets, Google sign-in and Google Sheets.</dd></div>
-    </dl>
-    <div class="go-to"><a class="pill" href="#loan">Try the loan curve</a></div>
-  </div></div>
-</section>
+    <div class="why"><p class="need">A home loan can arrive in stages, and its rate can change. The statement shows a balance, not what paying extra saves.</p><p>I built an app that replays every payment and rate change, then shows when the loan ends and what paying extra saves. A wrong number here is worse than a crash, so the loan engine is held at 100% test coverage and checked against the RBI’s own worked example.</p><ul class="tags" aria-label="Built with"><li>TypeScript</li><li>React Native</li><li>Google Sheets API</li></ul></div>
+    <div class="go-to"><button class="pill" data-part="1">Try the curve</button></div>
+  </div></div></div>
 
 <style>
 .loan{padding:clamp(20px,3vw,44px)}
 .win{display:flex;flex-wrap:wrap;gap:12px 56px;justify-content:space-between}
 .win strong{display:block;font-size:clamp(34px,5vw,72px);font-weight:900;font-stretch:110%;letter-spacing:-.04em;line-height:1;color:#322c9c}
 .win span{font-weight:600;font-size:17px}
-#curve{display:block;width:100%;height:clamp(270px,38vw,440px);margin-top:18px;touch-action:pan-y;font-weight:700;font-size:15px;overflow:visible}
+#curve{display:block;width:100%;height:clamp(230px,min(38vw,40vh),440px);margin-top:18px;touch-action:pan-y;font-weight:700;font-size:15px;overflow:visible}
 #dot{cursor:ew-resize;touch-action:none}
 .knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin-top:28px}
 .knobs label{display:flex;justify-content:space-between;gap:8px;font-weight:650;font-size:15.5px}.knobs output{font-weight:800;white-space:nowrap}
@@ -289,56 +262,60 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 @media(max-width:860px){.knobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.knobs{grid-template-columns:minmax(0,1fr);gap:6px}}
 </style>
-<section class="demo blue" id="loan" data-shape="loose">
-  <div class="in">
+<div class="part demo" id="loan"><div class="in">
     <header><h3>Drag the end of the loan closer.</h3></header>
     <div class="card loan">
       <div class="win"><div><strong id="sooner"></strong><span>sooner</span></div><div><strong id="saved"></strong><span>less interest</span></div></div>
       <svg id="curve" role="img" aria-label="Loan balance over time, on schedule and with extra payments"></svg>
       <div class="knobs" id="knobs"></div>
     </div>
+  </div></div>
   </div>
 </section>
 
 <style>
-.job{min-height:92vh;display:grid;align-items:center}
+.job{min-height:88vh;padding-block:48px;display:grid;align-items:center}
 .job h3{font-size:clamp(38px,5.4vw,78px);font-weight:900;font-stretch:112%;letter-spacing:-.04em;line-height:.94}
 .logo{display:inline-flex;align-items:center;height:76px;padding:15px 20px;border-radius:18px;background:#fff;margin-bottom:22px}.logo img{display:block;height:100%;width:auto}
 @media(max-width:860px){.logo{height:64px;padding:12px 16px;margin-bottom:16px}}
 .job .when{margin:12px 0 30px;font-size:18px;color:var(--soft)}
-.job li{padding:15px 0;border-top:2px solid var(--line);max-width:36em}
-.job li b{color:var(--hi);font-weight:750;display:block}
-.know{padding-block:clamp(50px,8vw,110px)}
-.know .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px 80px}
-.know p.big{font-size:clamp(25px,3.3vw,45px);font-weight:750;line-height:1.16;letter-spacing:-.025em}
-.know h4{margin:0 0 6px;font-size:18px;color:var(--hi)}.know div>p+h4{margin-top:26px}
-@media(max-width:860px){.job{align-items:start;padding-block:36vh 7vh}.know .in{grid-template-columns:minmax(0,1fr)}}
+.job summary,.row1{position:relative;display:grid;gap:2px;padding:17px 56px 17px 0;border-top:2px solid var(--line);cursor:pointer;list-style:none}
+.row1{cursor:auto;padding-right:0}.job summary::-webkit-details-marker{display:none}
+.job summary b,.row1 b{font-size:clamp(20px,1.7vw,24px);font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.job summary span,.row1 span{color:var(--soft)}
+.job summary i{position:absolute;right:0;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--wash);transition:background .2s,transform .3s}
+.job summary:hover i{background:var(--line)}
+.job summary i::before,.job summary i::after{content:"";position:absolute;left:13px;top:20px;width:16px;height:2.6px;border-radius:2px;background:var(--fg)}
+.job summary i::after{transform:rotate(90deg);transition:transform .3s}
+.job details[open] summary i::after{transform:none}.job details[open] summary i{background:var(--gold)}
+.job details[open] summary i::before,.job details[open] summary i::after{background:var(--ink)}
+.job details{interpolate-size:allow-keywords}
+.job details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
+.job details[open]::details-content{height:auto}
+.deep{padding:2px 0 28px;display:grid;gap:12px;max-width:36em}.deep p{line-height:1.55;text-wrap:pretty}.deep .tags{margin-top:4px}
+@media(max-width:860px){.job{align-items:start;padding-block:36vh 7vh}}
 </style>
 <div id="work">
 <section class="job ink" data-shape="2025"><div class="in"><div class="half">
-  <span class="logo"><img src="img/logo-infocusp.png" alt="Infocusp Innovations logo"></span>
+  <span class="logo"><img src="img/logo-infocusp.png" alt="Infocusp logo"></span>
   <h3>Infocusp</h3><p class="when">Software Development Engineer 2, since May 2025</p>
-  <ul><li><b>Product engineering</b>Backend development in Python and FastAPI.</li></ul>
+  <details><summary><b>Zoning compliance checks</b><span>Turning city zoning law into code that can check a property.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I read a city’s zoning plan and write it as Python rules for setbacks, site coverage, parking, overlays and subdivision.</p><p>The design work is in the modelling: deciding whether a clause is a limit or an exemption, and when it should apply at all.</p><ul class="tags" aria-label="Built with"><li>Python</li></ul></div></details><details><summary><b>Zoning and land data</b><span>Merged zoning document processing into one pipeline that’s safe to run again.</span><i aria-hidden="true"></i></summary><div class="deep"><p>It runs from config, can process a single section on its own, and has an idempotent writer, so a repeat run doesn’t duplicate anything.</p><p>I also load parcel boundaries, hazard and overlay layers from city map servers, and fixed bugs in how frontage and setbacks were measured.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Dagster</li><li>ArcGIS</li></ul></div></details><details><summary><b>AI code generation</b><span>Using AI agents to draft rule code, with tests and review around them.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I worked on a workflow that splits the job between several Claude Code agents, with automated reviews in GitHub Actions.</p><p>I validate what the agents write, add tests, and trace any bug that gets through back to its cause.</p><ul class="tags" aria-label="Built with"><li>Claude Code</li><li>GitHub Actions</li></ul></div></details><details><summary><b>Team</b><span>Reviewing code, planning sprints and onboarding a new hire.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I review the team’s pull requests, assess candidates and lead onboarding for a new hire. I also write documentation and propose process metrics.</p></div></details>
 </div></div></section>
 <section class="job ink" data-shape="2024"><div class="in"><div class="half">
   <span class="logo"><img src="img/logo-fynd.png" alt="Fynd logo"></span>
   <h3>Fynd</h3><p class="when">Software Development Engineer, Sept 2024 to May 2025</p>
-  <ul><li><b>Design to shelf in 21 days, not six months</b>Worked on a platform for fashion retail.</li><li><b>Procurement and shared data</b>Worked on purchase order flows and built the data service that keeps the platform in sync.</li></ul>
+  <details><summary><b>Fashion supply chain platform</b><span>Backend work on a platform that takes a garment from design to shelf in 21 days, down from six months.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I worked on the services behind that journey, including the procurement flows that handle purchase orders at large scale.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li></ul></div></details><details><summary><b>Central data service</b><span>Built the one place the platform’s other services get shared data from.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Several services needed the same data to agree. This one takes it in, manages it and passes it on, so they all stay in sync.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li></ul></div></details>
 </div></div></section>
 <section class="job ink" data-shape="2023"><div class="in"><div class="half">
   <h3>Koko Networks</h3><p class="when">Full Stack Engineer, Feb 2023 to Aug 2024</p>
-  <ul><li><b>Led a team of three</b>Built the system that issues and sells carbon credits from clean cooking fuel.</li><li><b>Payment gateway</b>Designed the service, and a mock server that made testing faster.</li><li><b>Data archival</b>Moved old data to Redshift on a schedule, which cut storage cost and latency.</li></ul>
+  <details><summary><b>Carbon credit system</b><span>Led a team of three building it, from backend to front end.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Koko earned carbon credits from clean cooking fuel. The system allocates, issues and sells them, and tracks every transaction in enough detail for investors to follow.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Flask</li><li>Vue</li></ul></div></details><details><summary><b>Payment gateway</b><span>Designed a separate service for high-volume customer payments.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Payments leaned on an older core system, so I designed a microservice to take them over.</p><p>I also built a mock server that answers with varied, probability-based responses. Testing relied far less on a provider’s sandbox and took much less time.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Flask</li><li>FastAPI</li></ul></div></details><details><summary><b>Data archival</b><span>Moved old data into Redshift, which cut storage cost and sped up the main system.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I worked with the team on AWS pipelines that archive data on a schedule and keep the main database lean.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>AWS Lambda</li><li>PostgreSQL</li><li>Redshift</li></ul></div></details>
 </div></div></section>
 <section class="job ink" data-shape="2020"><div class="in"><div class="half">
   <span class="logo"><img src="img/logo-xoriant.png" alt="Xoriant logo"></span>
   <h3>Xoriant</h3><p class="when">Software Engineer, Nov 2020 to Jan 2023</p>
-  <ul><li><b>Half the manual work</b>Built a GDPR-compliant Django module for telecom roaming deals, with single sign-on and two-factor login.</li><li><b>Half the testing time</b>Wrote the end-to-end suite in Robot Framework.</li></ul>
+  <details><summary><b>Roaming deals module</b><span>Built the Django module that cut manual processing time in half.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Telecom roaming deals come with unusual discounts and several levels of approval. The module handles both, and is GDPR-compliant.</p><p>I also added single sign-on and two-factor login with one-time codes.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Django</li></ul></div></details><details><summary><b>Test automation</b><span>Wrote the end-to-end test suite that halved testing cycles.</span><i aria-hidden="true"></i></summary><div class="deep"><p>It covers a product that tracks telecom roaming agreements.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Robot Framework</li></ul></div></details>
 </div></div></section>
 </div>
-<section class="know ink" data-shape="loose"><div class="in">
-  <div><h4>What I work with</h4><p class="big">Python, FastAPI, Django, Flask, React, Vue, TypeScript, React Native, Kotlin, PostgreSQL, Redis, Kafka, RabbitMQ, Celery, Docker, Kubernetes, AWS and Google Cloud</p></div>
-  <div><h4>Degree</h4><p>B.E. in Computer Engineering, Zeal College of Engineering and Research, Pune, 2020. CGPA 8.22.</p><h4>Courses</h4><p>Deep Learning Specialization, DeepLearning.AI</p><p>IBM Data Science</p><p>Google IT Automation with Python</p></div>
-</div></section>
 </main>
 
 <style>
@@ -359,15 +336,15 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 @media print{
 #ground,.logo{display:none!important}:root{--fg:#15130c;--hi:#15130c}
 @page{size:A4;margin:13mm}
-#blocks,.dock,.demo,.hero .pill,.past,.np,#copy{display:none!important}
+#blocks,.dock,#on,.parts,.go-to button,.job summary i,.demo,.hero .pill,.past,.np,#copy{display:none!important}
 html,body,section,header,footer{background:none!important;color:#15130c!important}
 body{font-size:10.5pt;line-height:1.4}
-.in,.half{width:100%}.tall,.job{min-height:0;display:block;padding:0 0 8pt}
-.nm{display:none!important}.hero h1{font-size:0}.hero h1::before{content:"Nikhil Nimbalkar";font-size:25pt}.hero .in,.know .in{display:block}
+.in,.half{width:100%}.tall,.job,.part,.part.first{min-height:0!important;display:block;padding:0 0 8pt!important}.side{display:block;height:auto!important;overflow:visible}.job summary,.row1{padding:3pt 0 0;border:0}.job summary b,.row1 b{font-size:10.5pt;letter-spacing:0}
+.nm{display:none!important}.hero h1{font-size:0}.hero h1::before{content:"Nikhil Nimbalkar";font-size:25pt}.hero .in{display:block}
 .lead{font-size:11pt;margin:3pt 0 0!important;max-width:none}h2,.job h3{font-size:15pt;letter-spacing:0;line-height:1.2}
-.why{margin-top:2pt;gap:2pt;max-width:none}.why dt,.layers b{color:#15130c!important;font-size:10.5pt;margin:0}.why dd,.why .need dd,.layers span{font-size:10.5pt;font-weight:400;color:#333;line-height:1.35}.layers{margin-top:2pt}.layers button{padding:1pt 0;border:0;background:none!important}.job .when{color:#555;margin:0 0 3pt;font-size:10pt}.job li{border:0;padding:2pt 0;max-width:none}.job li b,.know h4{color:#15130c;font-size:10.5pt}
-.know{padding:4pt 0}.know p.big{font-size:10.5pt;font-weight:500;letter-spacing:0}.know div>p+h4{margin-top:6pt}.know h4{margin:4pt 0 0}
-.end .mail{font-size:13pt;letter-spacing:0}.end .row{margin-top:3pt;font-size:10.5pt}.job,.shape{break-inside:avoid}.go-to{margin-top:2pt;gap:12pt}.go-to .pill{min-height:0;padding:0;background:none;box-shadow:none;color:#15130c;font-size:10pt;text-decoration:underline}.go-to a[href^="#"]{display:none}
+.why,.deep{display:block!important;margin:2pt 0 0!important;padding:0;max-width:none}.why p,.why .need,.deep p{font-size:10.5pt;font-weight:400;color:#333;line-height:1.4;margin:0 0 2pt;letter-spacing:0}.tags{gap:0 8pt!important;margin:0!important}.tags li{padding:0;background:none;font-size:9.5pt;color:#15130c}.job .when{color:#555;margin:0 0 3pt;font-size:10pt}.know h4{color:#15130c;font-size:10.5pt}
+
+.end .mail{font-size:13pt;letter-spacing:0}.end .row{margin-top:3pt;font-size:10.5pt}.job,.first{break-inside:avoid}.go-to{margin-top:2pt;gap:12pt}.go-to .pill{min-height:0;padding:0;background:none;box-shadow:none;color:#15130c;font-size:10pt;text-decoration:underline}.go-to a[href^="#"]{display:none}
 }
 </style>
 <script src="js/data.js"></script>

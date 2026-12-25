@@ -6,10 +6,13 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- section dock, copy, screens ---------- */
 {
   const links = $$('.dock a'), ids = links.map(a => a.hash.slice(1));
+  let was = null;
   const mark = () => {
     let on = '';
     for (const id of ids) if (document.getElementById(id).getBoundingClientRect().top < innerHeight * .55) on = id;
+    if (on === was) return; was = on;
     links.forEach(a => a.hash.slice(1) === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const a = links.find(a => a.hash.slice(1) === on), bar = $('.dock'); bar.scrollTo({ left: a ? a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2 : 0, behavior: calm ? 'auto' : 'smooth' });
   };
   addEventListener('scroll', mark, { passive: true }); mark();
   $('#copy').onclick = async e => {
@@ -17,9 +20,43 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     catch { getSelection().selectAllChildren($('.mail')); e.target.textContent = 'Selected'; }
     setTimeout(() => e.target.textContent = 'Copy email', 1800);
   };
-  const rail = $('#rail'), move = d => rail.scrollBy({ left: d * (rail.children[0].offsetWidth + 18), behavior: calm ? 'auto' : 'smooth' });
-  $('#prev').onclick = () => move(-1); $('#next').onclick = () => move(1);
-  rail.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); move(d); } };
+  $('#pick').onclick = e => { const b = e.target.closest('button'); if (!b) return; const all = $$('#pick button'), k = all.indexOf(b); all.forEach(x => x.setAttribute('aria-pressed', x === b)); $$('#shots img').forEach((m, i) => m.classList.toggle('on', i === k)); };
+}
+
+/* ---------- projects scroll sideways; one arrow walks through everything ---------- */
+{
+  const go = calm ? 'auto' : 'smooth', on = $('#on'), stops = $$('header.hero, main section, footer.end');
+  const sides = new Map($$('.side').map(el => [el.closest('section'), { el, parts: [...el.children].filter(x => x.matches('.part')), tabs: [...el.closest('section').querySelectorAll('.parts button')], at: 0 }]));
+  const fit = p => { p.el.style.height = p.parts[p.at].offsetHeight + 'px'; };
+  const slide = (sec, k, smooth = go) => {
+    const p = sides.get(sec); p.el.scrollTo({ left: k * p.el.clientWidth, behavior: smooth });
+    if (Math.abs(sec.getBoundingClientRect().top) > 4) sec.scrollIntoView({ behavior: smooth });
+  };
+  const here = () => { let k = 0; stops.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .5) k = i; }); return k; };
+  const aim = () => {
+    const k = here(), p = sides.get(stops[k]), end = k === stops.length - 1, more = p && p.at < p.parts.length - 1;
+    on.dataset.way = end ? 'up' : more ? 'right' : 'down';
+    on.setAttribute('aria-label', end ? 'Back to the top' : more ? 'Next: ' + p.tabs[p.at + 1].textContent : 'Next section');
+  };
+  for (const [sec, p] of sides) {
+    p.el.addEventListener('scroll', () => {
+      const k = Math.min(p.parts.length - 1, Math.max(0, Math.round(p.el.scrollLeft / p.el.clientWidth))); if (k === p.at) return;
+      p.at = k; fit(p); p.tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === k)); aim();
+    }, { passive: true });
+    sec.addEventListener('click', e => { const b = e.target.closest('[data-part]'); if (b) slide(sec, +b.dataset.part); });
+    const size = new ResizeObserver(() => fit(p)); p.parts.forEach(x => size.observe(x)); fit(p);
+    let w = p.el.clientWidth; const turn = new ResizeObserver(() => { if (p.el.clientWidth !== w) { w = p.el.clientWidth; p.el.scrollTo({ left: p.at * w, behavior: 'instant' }); } }); turn.observe(p.el);
+  }
+  on.onclick = () => {
+    const k = here(), p = sides.get(stops[k]);
+    if (k === stops.length - 1) return scrollTo({ top: 0, behavior: go });
+    if (p && p.at < p.parts.length - 1) return slide(stops[k], p.at + 1);
+    const next = sides.get(stops[k + 1]); if (next) next.el.scrollTo({ left: 0, behavior: 'instant' });
+    stops[k + 1].scrollIntoView({ behavior: go });
+  };
+  addEventListener('scroll', aim, { passive: true }); aim();
+  addEventListener('beforeprint', () => $$('.job details').forEach(d => { d.dataset.was = d.open; d.open = true; }));
+  addEventListener('afterprint', () => $$('.job details').forEach(d => { d.open = d.dataset.was === 'true'; }));
 }
 
 /* ---------- one ground colour, melting from section to section ---------- */
@@ -30,8 +67,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rgb = ([L, a, b]) => { const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3; return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map(gam); };
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), ease = t => t * t * (3 - 2 * t);
   const parts = $$('header.hero, main section, footer.end').map(el => ({ el, c: lab(getComputedStyle(el).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(Number)) }));
-  const root = document.documentElement, ground = $('#ground'), VIA = { 'hero>skills': [92, 76, 226], 'green>clay': [92, 28, 62], 'ink>end': [198, 78, 28] };
-  const kind = el => ['hero', 'skills', 'green', 'clay', 'blue', 'end'].find(k => el.classList.contains(k)) || 'ink';
+  const root = document.documentElement, ground = $('#ground'), VIA = { 'hero>green': [122, 205, 158], 'green>clay': [92, 28, 62], 'ink>end': [198, 78, 28] };
+  const kind = el => ['hero', 'green', 'clay', 'blue', 'end'].find(k => el.classList.contains(k)) || 'ink';
   for (const k in VIA) VIA[k] = lab(VIA[k]);
   let was = '';
   const paint = () => {
@@ -52,12 +89,6 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('flow');
   addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint);
   const tall = new ResizeObserver(paint); tall.observe(document.body); paint();
-}
-
-/* ---------- skills: pick a layer, its slab slides out ---------- */
-{
-  const all = $$('#layers button'), pick = b => { all.forEach(x => x.setAttribute('aria-pressed', x === b)); BLOCKS.lift(all.indexOf(b)); };
-  all.forEach(b => { b.onclick = () => pick(b); b.onpointerenter = e => e.pointerType === 'mouse' && pick(b); b.onfocus = () => pick(b); });
 }
 
 /* ---------- E-Adat: the auction ---------- */
