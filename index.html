@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Nimbalkar, software engineer</title>
-<meta name="claude:search" content="Interactive personal portfolio and resume of a software engineer who works on every layer, from product and design to release. Three apps each have one sideways section with the need behind them and a part to try: an auction, a workout and food log, and a loan curve. Work projects show one line and open for the detail. 3D building blocks rebuild themselves into a new object for each section.">
+<meta name="claude:search" content="Interactive personal portfolio and resume of a software engineer who works on every layer, from product and design to release. The page shows either personal projects or work, one at a time, then certificates and contact. Three apps each have one sideways section with the need behind them and a part to try: an auction, a workout and food log, and a loan curve. Work projects show one line and open for the detail. 3D building blocks rebuild themselves into a new object for each section.">
 <meta name="description" content="Software engineer in Pune. Three apps, the need behind each one, and a working piece of all three.">
 <meta property="og:title" content="Nikhil Nimbalkar, software engineer">
 <meta property="og:description" content="Three apps, the need behind each one, and a working piece of all three.">
@@ -60,7 +60,7 @@ section{overflow-x:clip}
 #on[data-way=down] svg{transform:rotate(90deg)}#on[data-way=up] svg{transform:rotate(-90deg)}#on[data-way=up]{background:var(--ink);color:#fff}
 @media(max-width:760px){.dock{left:12px;transform:none;max-width:calc(100% - 88px);overflow-x:auto;scrollbar-width:none;font-size:14px}.dock a{padding:11px 13px}#on{right:12px;width:52px;height:52px}}
 </style>
-<nav class="dock" aria-label="Sections"><a href="#eadat">E-Adat</a><a href="#fittrack">FitTrack</a><a href="#loanly">Loanly</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<nav class="dock" aria-label="Sections"><a href="#personal">Personal</a><a href="#work">Work</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></nav>
 <button id="on" data-way="down" aria-label="Next section"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h18M14 5l8 8-8 8"/></svg></button>
 
 <style>
@@ -69,18 +69,19 @@ section{overflow-x:clip}
 .hero h1{font-size:clamp(38px,min(5.2vw,9.2vh),82px);font-weight:850;font-stretch:112%;line-height:.96;letter-spacing:-.035em;text-wrap:balance}
 .hero .lead{margin:min(24px,2.6vh) 0 min(26px,3vh)}
 .white{background:#fff;color:var(--ink)}.hero .pill{--p:var(--ink);--pt:#fff}.flow .hero .pill,.flow .end .pill{--p:var(--fg);--pt:var(--ground,#fff)}
+.pick{display:flex;flex-wrap:wrap;gap:10px}
 .nm{font-size:clamp(20px,1.7vw,25px);font-weight:750;letter-spacing:-.015em;margin-bottom:18px}
 .past{margin-top:min(44px,4.4vh);display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;text-decoration:none;font-weight:650;font-size:16px}
 .past span{flex-basis:100%}
 .past i{font-style:normal;display:inline-flex;align-items:center;height:46px;padding:9px 14px;border-radius:13px;background:#fff;color:#15130c;box-shadow:inset 0 0 0 1.5px #15130c1f;font-weight:750;font-size:17px;letter-spacing:-.01em}
 .past img{display:block;height:100%;width:auto}
-@media(max-width:860px){.hero{align-items:end;padding-block:37vh 88px}.hero .np{display:none}.hero .half{width:100%}.nm{margin-bottom:10px}.past{margin-top:22px;gap:7px;font-size:15px}.past i{height:36px;padding:8px 8px;font-size:13px;border-radius:10px}.past{gap:6px!important}.past img{max-width:62px;object-fit:contain}.hero .lead{margin:14px 0 16px}}
+@media(max-width:860px){.hero{align-items:end;padding-block:37vh 88px}.pick{gap:8px}.pick .pill{padding-inline:clamp(10px,3.6vw,17px);font-size:clamp(14px,3.9vw,16px);min-height:50px;white-space:nowrap}.hero .half{width:100%}.nm{margin-bottom:10px}.past{margin-top:22px;gap:7px;font-size:15px}.past i{height:36px;padding:8px 8px;font-size:13px;border-radius:10px}.past{gap:6px!important}.past img{max-width:62px;object-fit:contain}.hero .lead{margin:14px 0 16px}}
 </style>
 <header class="tall hero white" data-shape="screens">
   <div class="in"><div class="half">
     <p class="nm">Nikhil Nimbalkar</p>
     <h1>I build software from the first need to the final release.</h1>
-    <p class="lead">Software engineer, six years in. I work across backend systems, data pipelines, web, mobile and AI tooling.<span class="np"> Below are three apps of mine to try.</span></p><a class="pill" href="#eadat">See what I built</a>
+    <p class="lead">Software engineer, six years in. I work across backend systems, data pipelines, web, mobile and AI tooling.</p><div class="pick"><a class="pill" href="#work">See my work</a><a class="pill" href="#personal">See my personal projects</a></div>
     <a class="past" href="#work"><span>Worked at</span><i><img src="img/logo-infocusp.png" alt="Infocusp"></i><i><img src="img/logo-fynd.png" alt="Fynd"></i><i>Koko Networks</i><i><img src="img/logo-xoriant.png" alt="Xoriant"></i></a>
   </div></div>
 </header>
@@ -108,6 +109,25 @@ section{overflow-x:clip}
 .part h3{font-size:clamp(26px,2.9vw,40px)}
 @media(max-width:860px){.part{align-content:start;padding-block:84px 96px}.part.first{align-content:end;padding-top:38vh}.parts .seg button{padding-inline:15px;font-size:15px}}
 </style>
+<style>
+/* Opening screens for the two halves of the page. */
+.mint{background:#cfeedd;color:var(--ink)}.flow .mint{color:var(--fg)}
+.opener{padding-block:48px 110px}.opener h2{font-size:clamp(46px,6.6vw,100px)}
+.opener .lead{margin-top:20px}
+.enter{animation:enter .7s ease both}@keyframes enter{from{opacity:0}}
+.index{margin-top:30px;border-bottom:2px solid var(--line)}
+.index a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 18px;padding:14px 0;border-top:2px solid var(--line);text-decoration:none;transition:padding .25s}
+.index a:hover{padding-left:12px}
+.index b{font-size:clamp(21px,1.8vw,26px);font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.index span{grid-column:1;color:var(--soft)}.index i{grid-area:1/2;font-style:normal;font-weight:650;align-self:baseline}
+@media(max-width:860px){.opener{align-items:start;padding-block:37vh 100px}.index{margin-top:22px}}
+</style>
+<div id="personal">
+<section class="tall opener mint" data-shape="apps"><div class="in"><div class="half">
+  <h2>Personal projects</h2>
+  <p class="lead">Three apps I built on my own, each for a real need.</p>
+  <ul class="index"><li><a href="#eadat"><b>E-Adat</b><span>Auctions, bills and accounts for a grain market firm</span></a></li><li><a href="#fittrack"><b>FitTrack</b><span>Workouts and meals on Android</span></a></li><li><a href="#loanly"><b>Loanly</b><span>What paying extra does to a home loan</span></a></li></ul>
+</div></div></section>
 <section class="proj green" id="eadat" data-shape="books">
   <div class="parts"><div class="seg" role="group" aria-label="Parts of this project"><button aria-pressed="true" data-part="0">Why</button><button aria-pressed="false" data-part="1">Try the auction</button><button aria-pressed="false" data-part="2">Screens</button></div></div>
   <div class="side">
@@ -273,15 +293,20 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   </div>
 </section>
 
+</div>
 <style>
-.job{min-height:88vh;padding-block:48px;display:grid;align-items:center}
+.job{min-height:100vh;min-height:100svh;padding-block:48px;display:grid;align-items:center}
 .job h3{font-size:clamp(38px,5.4vw,78px);font-weight:900;font-stretch:112%;letter-spacing:-.04em;line-height:.94}
 .logo{display:inline-flex;align-items:center;height:76px;padding:15px 20px;border-radius:18px;background:#fff;margin-bottom:22px}.logo img{display:block;height:100%;width:auto}
 @media(max-width:860px){.logo{height:64px;padding:12px 16px;margin-bottom:16px}}
-.job .when{margin:12px 0 30px;font-size:18px;color:var(--soft)}
-.job summary,.row1{position:relative;display:grid;gap:2px;padding:17px 56px 17px 0;border-top:2px solid var(--line);cursor:pointer;list-style:none}
+.job .when{margin:12px 0 0;font-size:18px;color:var(--soft)}
+.job .about{margin-top:24px}
+.job .about b{display:block;font-size:clamp(22px,2vw,28px);line-height:1.25;font-weight:750;letter-spacing:-.015em;text-wrap:balance}
+.job .about p{margin-top:5px;font-size:18px;line-height:1.45;text-wrap:pretty}
+.job h4{margin:30px 0 12px;font-size:16px;font-weight:750;color:var(--hi)}
+.job summary,.row1{position:relative;display:grid;gap:2px;padding:13px 56px 13px 0;border-top:2px solid var(--line);cursor:pointer;list-style:none}
 .row1{cursor:auto;padding-right:0}.job summary::-webkit-details-marker{display:none}
-.job summary b,.row1 b{font-size:clamp(20px,1.7vw,24px);font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.job summary b,.row1 b{font-size:clamp(19px,1.5vw,22px);font-weight:800;letter-spacing:-.015em;line-height:1.25}
 .job summary span,.row1 span{color:var(--soft)}
 .job summary i{position:absolute;right:0;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--wash);transition:background .2s,transform .3s}
 .job summary:hover i{background:var(--line)}
@@ -296,26 +321,55 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 @media(max-width:860px){.job{align-items:start;padding-block:36vh 7vh}}
 </style>
 <div id="work">
-<section class="job ink" data-shape="2025"><div class="in"><div class="half">
+<section class="tall opener ink" data-shape="briefcase"><div class="in"><div class="half">
+  <h2>Work</h2>
+  <p class="lead">Six years, four companies, one product at each.</p>
+  <ul class="index"><li><a href="#infocusp"><b>Infocusp</b><span>AI platform for property development</span><i>2025 to now</i></a></li><li><a href="#fynd"><b>Fynd</b><span>Impetus, for Reliance’s apparel brands</span><i>2024 to 2025</i></a></li><li><a href="#koko"><b>Koko Networks</b><span>KOKO Fuel, clean cooking fuel</span><i>2023 to 2024</i></a></li><li><a href="#xoriant"><b>Xoriant</b><span>NeuString, telecom roaming deals</span><i>2020 to 2023</i></a></li></ul>
+</div></div></section>
+<section class="job ink" id="infocusp" data-shape="2025"><div class="in"><div class="half">
   <span class="logo"><img src="img/logo-infocusp.png" alt="Infocusp logo"></span>
   <h3>Infocusp</h3><p class="when">Software Development Engineer 2, since May 2025</p>
-  <details><summary><b>Zoning compliance checks</b><span>Turning city zoning law into code that can check a property.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I read a city’s zoning plan and write it as Python rules for setbacks, site coverage, parking, overlays and subdivision.</p><p>The design work is in the modelling: deciding whether a clause is a limit or an exemption, and when it should apply at all.</p><ul class="tags" aria-label="Built with"><li>Python</li></ul></div></details><details><summary><b>Zoning and land data</b><span>Merged zoning document processing into one pipeline that’s safe to run again.</span><i aria-hidden="true"></i></summary><div class="deep"><p>It runs from config, can process a single section on its own, and has an idempotent writer, so a repeat run doesn’t duplicate anything.</p><p>I also load parcel boundaries, hazard and overlay layers from city map servers, and fixed bugs in how frontage and setbacks were measured.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Dagster</li><li>ArcGIS</li></ul></div></details><details><summary><b>AI code generation</b><span>Using AI agents to draft rule code, with tests and review around them.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I worked on a workflow that splits the job between several Claude Code agents, with automated reviews in GitHub Actions.</p><p>I validate what the agents write, add tests, and trace any bug that gets through back to its cause.</p><ul class="tags" aria-label="Built with"><li>Claude Code</li><li>GitHub Actions</li></ul></div></details><details><summary><b>Team</b><span>Reviewing code, planning sprints and onboarding a new hire.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I review the team’s pull requests, assess candidates and lead onboarding for a new hire. I also write documentation and propose process metrics.</p></div></details>
+  <div class="about"><b>AI platform for property development</b><p>Helps developers and architects see early whether a building project fits the city’s rules. The client is confidential.</p></div>
+  <h4>What I worked on</h4>
+  <details><summary><b>Zoning rules in code</b><span>Turning zoning law into automated checks on a building project.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I read a city’s zoning plan and write it as rules for setbacks, site coverage, parking, overlays and subdivision. They let a conflict show up early in planning, not late in the approval process.</p><p>The design work is in the modelling: deciding whether a clause is a limit or an exemption, and when it should apply at all.</p><ul class="tags" aria-label="Built with"><li>Python</li></ul></div></details><details><summary><b>Zoning document pipeline</b><span>One pipeline for the zoning text behind the checks, safe to run again.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I brought the zoning documents into a single pipeline. It runs from config, can process a single section on its own, and has an idempotent writer, so a repeat run doesn’t duplicate anything.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Dagster</li></ul></div></details><details><summary><b>Maps and land data</b><span>The plot boundaries and map layers that decide which rules apply where.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I load parcel, hazard and overlay layers from city map servers. I also fixed bugs in how frontage, lot edges and setbacks were measured.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>ArcGIS</li></ul></div></details><details><summary><b>AI code generation</b><span>AI agents draft rule code, with tests and review around them.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I worked on a workflow that splits the job between several Claude Code agents, with automated reviews in GitHub Actions.</p><p>I validate what the agents write, add tests, and trace any bug that gets through back to its cause.</p><ul class="tags" aria-label="Built with"><li>Claude Code</li><li>GitHub Actions</li></ul></div></details><details><summary><b>Reviews and onboarding</b><span>Reviewing the team’s code, planning sprints and onboarding a new hire.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I also assess candidates, write documentation and propose process metrics.</p></div></details>
 </div></div></section>
-<section class="job ink" data-shape="2024"><div class="in"><div class="half">
+<section class="job ink" id="fynd" data-shape="2024"><div class="in"><div class="half">
   <span class="logo"><img src="img/logo-fynd.png" alt="Fynd logo"></span>
   <h3>Fynd</h3><p class="when">Software Development Engineer, Sept 2024 to May 2025</p>
-  <details><summary><b>Fashion supply chain platform</b><span>Backend work on a platform that takes a garment from design to shelf in 21 days, down from six months.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I worked on the services behind that journey, including the procurement flows that handle purchase orders at large scale.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li></ul></div></details><details><summary><b>Central data service</b><span>Built the one place the platform’s other services get shared data from.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Several services needed the same data to agree. This one takes it in, manages it and passes it on, so they all stay in sync.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li></ul></div></details>
+  <div class="about"><b>Impetus, for Reliance’s apparel brands</b><p>A platform that takes a garment from design to shelf in 21 days, down from six months.</p></div>
+  <h4>What I worked on</h4>
+  <details><summary><b>Procurement</b><span>Backend for the brands’ purchase orders, at large scale.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I worked on the procurement services that process those orders on the way from design to shelf.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li></ul></div></details><details><summary><b>Central data service</b><span>Built the one source of shared data for Impetus’s services.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Several services needed the same data to agree. This one takes it in, manages it and passes it on, so they all stay in sync.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li></ul></div></details>
 </div></div></section>
-<section class="job ink" data-shape="2023"><div class="in"><div class="half">
+<section class="job ink" id="koko" data-shape="2023"><div class="in"><div class="half">
   <h3>Koko Networks</h3><p class="when">Full Stack Engineer, Feb 2023 to Aug 2024</p>
-  <details><summary><b>Carbon credit system</b><span>Led a team of three building it, from backend to front end.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Koko earned carbon credits from clean cooking fuel. The system allocates, issues and sells them, and tracks every transaction in enough detail for investors to follow.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Flask</li><li>Vue</li></ul></div></details><details><summary><b>Payment gateway</b><span>Designed a separate service for high-volume customer payments.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Payments leaned on an older core system, so I designed a microservice to take them over.</p><p>I also built a mock server that answers with varied, probability-based responses. Testing relied far less on a provider’s sandbox and took much less time.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Flask</li><li>FastAPI</li></ul></div></details><details><summary><b>Data archival</b><span>Moved old data into Redshift, which cut storage cost and sped up the main system.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I worked with the team on AWS pipelines that archive data on a schedule and keep the main database lean.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>AWS Lambda</li><li>PostgreSQL</li><li>Redshift</li></ul></div></details>
+  <div class="about"><b>KOKO Fuel</b><p>Clean cooking fuel that replaces charcoal, sold from connected vending machines in local shops across Kenya and Rwanda.</p></div>
+  <h4>What I worked on</h4>
+  <details><summary><b>Payment gateway</b><span>Designed a separate service for high-volume customer payments.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Payments leaned on an older core system, so I designed a microservice to take them over.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Flask</li></ul></div></details><details><summary><b>Mock payment provider</b><span>Built a stand-in provider that made testing much faster.</span><i aria-hidden="true"></i></summary><div class="deep"><p>It answers with varied, probability-based responses, so the team relied far less on outside sandboxes.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li></ul></div></details><details><summary><b>Carbon credits</b><span>Led a team of three building the system that issues and sells them.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Koko earned carbon credits when its fuel replaced charcoal. The system allocates, issues and sells them, and tracks every transaction in enough detail for investors to follow.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Flask</li><li>Vue</li></ul></div></details><details><summary><b>Data archival</b><span>Moved old data into Redshift, which cut storage cost and sped up the main system.</span><i aria-hidden="true"></i></summary><div class="deep"><p>I worked with the team on AWS pipelines that archive data on a schedule and keep the main database lean.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>AWS Lambda</li><li>PostgreSQL</li><li>Redshift</li></ul></div></details>
 </div></div></section>
-<section class="job ink" data-shape="2020"><div class="in"><div class="half">
+<section class="job ink" id="xoriant" data-shape="2020"><div class="in"><div class="half">
   <span class="logo"><img src="img/logo-xoriant.png" alt="Xoriant logo"></span>
   <h3>Xoriant</h3><p class="when">Software Engineer, Nov 2020 to Jan 2023</p>
-  <details><summary><b>Roaming deals module</b><span>Built the Django module that cut manual processing time in half.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Telecom roaming deals come with unusual discounts and several levels of approval. The module handles both, and is GDPR-compliant.</p><p>I also added single sign-on and two-factor login with one-time codes.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Django</li></ul></div></details><details><summary><b>Test automation</b><span>Wrote the end-to-end test suite that halved testing cycles.</span><i aria-hidden="true"></i></summary><div class="deep"><p>It covers a product that tracks telecom roaming agreements.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Robot Framework</li></ul></div></details>
+  <div class="about"><b>NeuString, by Yaana</b><p>A platform mobile operators use to negotiate, track and settle their wholesale roaming deals.</p></div>
+  <h4>What I worked on</h4>
+  <details><summary><b>Deals and approvals</b><span>Built the Django module that cut manual processing time in half.</span><i aria-hidden="true"></i></summary><div class="deep"><p>Roaming deals come with unusual discounts and several levels of approval. The module handles both, and is GDPR-compliant.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Django</li></ul></div></details><details><summary><b>Sign-in security</b><span>Added single sign-on and two-factor login.</span><i aria-hidden="true"></i></summary><div class="deep"><p>The second step is a one-time code from an authenticator app (TOTP).</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Django</li></ul></div></details><details><summary><b>Test automation</b><span>Wrote the end-to-end test suite that halved testing cycles.</span><i aria-hidden="true"></i></summary><div class="deep"><p>It covers the part of NeuString that tracks roaming agreements.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>Robot Framework</li></ul></div></details>
 </div></div></section>
 </div>
+<style>
+.plum{background:#74204f}
+.certs h2{font-size:clamp(42px,5.2vw,80px)}
+.top{margin-top:28px;padding:18px 22px 20px;border-radius:20px;background:var(--gold);color:var(--ink)}
+.top b{display:block;font-size:clamp(23px,2.1vw,31px);font-weight:850;letter-spacing:-.02em;line-height:1.15}.top span{display:block;margin-top:4px;font-weight:600}
+.certs ul{margin-top:10px}
+.certs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 18px;padding:13px 0;border-bottom:2px solid var(--line)}
+.certs li b{font-size:clamp(18px,1.4vw,21px);font-weight:750;letter-spacing:-.01em;line-height:1.3}.certs li span{grid-column:1;color:var(--soft)}.certs li i{grid-area:1/2;font-style:normal;font-weight:650}
+.certs .pill{margin-top:26px}
+</style>
+<section class="tall opener certs plum" id="certificates" data-shape="medal"><div class="in"><div class="half">
+  <h2>Certificates</h2>
+  <p class="top"><b>Professional Data Engineer</b><span>Google Cloud Certified, valid to September 2028</span></p>
+  <ul><li><b>Google Cloud skill badges</b><span>BigQuery, BigQuery ML, Dataplex and data for ML APIs</span><i>2026</i></li><li><b>Data Science Professional Certificate</b><span>IBM, through Coursera</span><i>2021</i></li><li><b>IT Automation with Python</b><span>Google, through Coursera</span><i>2020</i></li><li><b>Deep Learning using TensorFlow</b><span>IBM</span><i>2020</i></li></ul>
+  <a class="pill" href="https://www.credly.com/users/nikhil-nimbalkar">See all my badges on Credly</a>
+</div></div></section>
 </main>
 
 <style>
@@ -323,12 +377,12 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .end .mail{display:block;font-size:clamp(23px,5.6vw,84px);font-weight:900;font-stretch:105%;letter-spacing:-.045em;line-height:1.05;text-decoration:none;white-space:nowrap}
 .end .mail:hover{text-decoration:underline;text-decoration-thickness:.06em}
 .end .row{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:24px;font-weight:700;font-size:18px}
-.end .pill{--p:var(--ink);--pt:#fff}
+.end .pill{--p:var(--ink);--pt:#fff}.end .other,.flow .end .other{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 </style>
 <footer class="tall end" id="contact" data-shape="letter">
   <div class="in">
     <a class="mail" href="mailto:nsv.nimbalkar@gmail.com">nsv.nimbalkar@gmail.com</a>
-    <div class="row"><button class="pill" id="copy">Copy email</button><a href="https://www.linkedin.com/in/nikhil-nimbalkar/">LinkedIn</a><a href="https://github.com/nikhilnimbalkar1">GitHub</a><span>Pune, India</span></div>
+    <div class="row"><button class="pill" id="copy">Copy email</button><a class="pill other" id="other" href="#work">See my work</a><a href="https://www.linkedin.com/in/nikhil-nimbalkar/">LinkedIn</a><a href="https://github.com/nikhilnimbalkar1">GitHub</a><span>Pune, India</span></div>
   </div>
 </footer>
 
@@ -336,15 +390,15 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 @media print{
 #ground,.logo{display:none!important}:root{--fg:#15130c;--hi:#15130c}
 @page{size:A4;margin:13mm}
-#blocks,.dock,#on,.parts,.go-to button,.job summary i,.demo,.hero .pill,.past,.np,#copy{display:none!important}
+#blocks,.dock,#on,.parts,.go-to button,.job summary i,.demo,.hero .pill,.past,.opener .lead,.index,#copy,#other{display:none!important}#personal,#work{display:block!important}
 html,body,section,header,footer{background:none!important;color:#15130c!important}
 body{font-size:10.5pt;line-height:1.4}
 .in,.half{width:100%}.tall,.job,.part,.part.first{min-height:0!important;display:block;padding:0 0 8pt!important}.side{display:block;height:auto!important;overflow:visible}.job summary,.row1{padding:3pt 0 0;border:0}.job summary b,.row1 b{font-size:10.5pt;letter-spacing:0}
 .nm{display:none!important}.hero h1{font-size:0}.hero h1::before{content:"Nikhil Nimbalkar";font-size:25pt}.hero .in{display:block}
 .lead{font-size:11pt;margin:3pt 0 0!important;max-width:none}h2,.job h3{font-size:15pt;letter-spacing:0;line-height:1.2}
-.why,.deep{display:block!important;margin:2pt 0 0!important;padding:0;max-width:none}.why p,.why .need,.deep p{font-size:10.5pt;font-weight:400;color:#333;line-height:1.4;margin:0 0 2pt;letter-spacing:0}.tags{gap:0 8pt!important;margin:0!important}.tags li{padding:0;background:none;font-size:9.5pt;color:#15130c}.job .when{color:#555;margin:0 0 3pt;font-size:10pt}.know h4{color:#15130c;font-size:10.5pt}
+.why,.deep{display:block!important;margin:2pt 0 0!important;padding:0;max-width:none}.why p,.why .need,.deep p{font-size:10.5pt;font-weight:400;color:#333;line-height:1.4;margin:0 0 2pt;letter-spacing:0}.tags{gap:0 8pt!important;margin:0!important}.tags li{padding:0;background:none;font-size:9.5pt;color:#15130c}.job .when{color:#555;margin:0;font-size:10pt}.job .about{margin:2pt 0 0}.job .about b,.job .about p{font-size:10.5pt;margin:0;letter-spacing:0}.job h4{display:none}
 
-.end .mail{font-size:13pt;letter-spacing:0}.end .row{margin-top:3pt;font-size:10.5pt}.job,.first{break-inside:avoid}.go-to{margin-top:2pt;gap:12pt}.go-to .pill{min-height:0;padding:0;background:none;box-shadow:none;color:#15130c;font-size:10pt;text-decoration:underline}.go-to a[href^="#"]{display:none}
+.certs h2{font-size:15pt}.top{margin:0;padding:0;background:none;color:#15130c}.top b,.certs li b{font-size:10.5pt;letter-spacing:0}.top span,.certs li span{font-size:10pt;margin:0;color:#333}.certs ul{margin:0}.certs li{padding:2pt 0 0;border:0}.certs .pill{min-height:0;margin:2pt 0 0;padding:0;background:none;color:#15130c;font-size:10pt;text-decoration:underline}.end .mail{font-size:13pt;letter-spacing:0}.end .row{margin-top:3pt;font-size:10.5pt}.job,.first{break-inside:avoid}.go-to{margin-top:2pt;gap:12pt}.go-to .pill{min-height:0;padding:0;background:none;box-shadow:none;color:#15130c;font-size:10pt;text-decoration:underline}.go-to a[href^="#"]{display:none}
 }
 </style>
 <script src="js/data.js"></script>

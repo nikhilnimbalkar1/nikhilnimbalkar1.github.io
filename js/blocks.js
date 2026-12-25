@@ -4,7 +4,7 @@
   const canvas = document.getElementById('blocks');
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.BLOCKS = { kick() {}, lift() {} };
+  window.BLOCKS = { kick() {}, lift() {}, swap() {} };
   if (!gl) { document.documentElement.classList.add('nogl'); return; }
 
   const small = Math.min(innerWidth, innerHeight) < 600, CAM = 14, FOV = 35 * Math.PI / 180;
@@ -105,6 +105,45 @@
     return 0;
   });
 
+  // The three apps' objects together, in chunkier cubes.
+  const apps = () => {
+    const out = [], add = (list, map, k, dx, dy) => {
+      const c = list[0][3] * 2, seen = new Set();
+      for (const [x, y, z, , col] of list) {
+        const p = [x, y, z].map(v => Math.floor(v / c)), id = p.join();
+        if (!seen.has(id)) { seen.add(id); out.push([(p[0] + .5) * c * k + dx, (p[1] + .5) * c * k + dy, (p[2] + .5) * c * k, c * k, map[col]]); }
+      }
+    };
+    add(books(), [0, 1, 2, 4, 0, 5], .56, -1.55, 1.75); add(dumbbell(), [0, 5, 1, 3, 4, 2], .56, 1.5, .1); add(house(), [0, 1, 2, 3, 4, 2], .56, -1.45, -1.65);
+    out.w = 6.4; out.h = 6.2; return out;
+  };
+
+  const briefcase = () => solid(60, 48, 18, .1, (x, y, z) => {
+    const u = Math.abs(x - 29.5), v = Math.abs(z - 8.5);
+    if (y > 37) return v < 1.6 && ((u > 7 && u < 10.5 && y < 46) || (u < 10.5 && y > 42 && y < 46)) ? 1 : -1;
+    if (u > 28 && (y < 2 || y > 35)) return -1;
+    if (v > 7.5 && u < 4 && y > 17 && y < 25) return 1;
+    if (y > 20 && y < 22) return 5;
+    if (v > 7.5 && u > 17 && u < 20) return 5;
+    return u > 27 && (y < 5 || y > 32) ? 1 : 0;
+  });
+
+  // A rosette with a star, for certificates.
+  const medal = () => solid(46, 62, 12, .1, (x, y, z) => {
+    const u = x - 22.5, v = y - 39, d = Math.hypot(u, v), an = Math.atan2(u, v);
+    if (d < 20.5 + 1.3 * Math.cos(an * 14)) {
+      if (z < 3) return -1;
+      if (z < 9) return 1;
+      const k = Math.abs(((an / Math.PI * 5 + 11) % 2) - 1) * Math.PI / 5, star = 5.2 / Math.max(.001, Math.sin(k) * .72 + Math.cos(k) * .42);
+      if (d < 17 && d > 15) return 5;
+      if (d < 15) return d < 13 && d < star ? 0 : z > 10 ? -1 : 2;
+      return z > 10 ? -1 : 1;
+    }
+    const w = Math.abs(u) - 4 - (30 - y) * .28;
+    if (y < 30 && z > 3 && z < 7 && Math.abs(w) < 6.2 && y > 3 + (6.2 - Math.abs(w)) * .7) return Math.abs(w) < 2 ? 0 : 3;
+    return -1;
+  });
+
   const loose = () => {
     const out = Array.from({ length: small ? 90 : 170 }, () => [rnd(-1, 1), rnd(-1, 1), rnd(-9, -2), rnd(.12, .3), Math.floor(rnd(6))]);
     out.w = out.h = 1; return out;
@@ -202,17 +241,21 @@
     dumbbell: { make: dumbbell, pal: pal('#fff3e2', INK, GOLD, SKY, GREEN, VIOLET), sway: .4, yaw: .35, roll: .42, pitch: .25, at: o => side(o, .95) },
     house: { make: house, pal: pal(WHITE, GOLD, CORAL, SKY, '#3fb27c', '#c9583c'), sway: .3, yaw: -.5, pitch: .34, at: o => side(o, wide ? .73 : .9) },
     loose: { make: loose, pal: pal(CORAL, GOLD, SKY, VIOLET, WHITE, GREEN), loose: 1, dim: .42, at: () => ({ x: 0, y: 0, s: 1 }) },
+    apps: { make: apps, pal: pal(WHITE, GOLD, CORAL, SKY, GREEN, INK), sway: .3, yaw: -.4, pitch: .32, at: o => side(o, wide ? 1 : .98) },
+    briefcase: { make: briefcase, pal: pal('#d9653f', GOLD, CORAL, VIOLET, GREEN, '#8f3a22'), sway: .3, yaw: -.42, pitch: .22, at: o => side(o, .88) },
+    medal: { make: medal, pal: pal(WHITE, GOLD, CORAL, SKY, GREEN, '#c9851a'), sway: .38, yaw: -.25, pitch: .1, at: o => side(o, .98) },
     letter: { make: letter, pal: pal(WHITE, INK, CORAL, VIOLET, GREEN, SKY), sway: .24, yaw: -.3, pitch: .16, late: 1,
       at: o => wide ? { x: 0, y: H * .34, s: Math.min(W * .9 / o.w, H * .86 / o.h) } : { x: 0, y: H * .34, s: W * 1.3 / o.w } },
   };
   for (const y of ['2025', '2024', '2023', '2020']) SHAPES[y] = { make: () => text(y, num, small ? 62 : 84, 6, small ? 5 : 7), pal: pal(WHITE, CORAL, GOLD, VIOLET, GREEN, SKY), sway: .28, hot: 1, at: o => side({ w: 6.4, h: 3.4 }) };
 
-  let stops = [], vaos = [], N = 0;
+  let every = [], stops = [], vaos = {}, N = 0, seedB, turnTo = null;
+  const shown = () => every.filter(s => !s.el || !s.el.closest('[hidden]'));
   const boot = async () => {
     try { await document.fonts.load('900 expanded 40px "Mona Sans"', '2025'); } catch {}
     const made = {}, get = k => made[k] ??= { k, o: SHAPES[k].make(), ...SHAPES[k] };
     const els = [...document.querySelectorAll('[data-shape]')];
-    stops = [{ ...get('loose'), el: null }, ...els.map(el => ({ ...get(el.dataset.shape), el }))];
+    every = [{ ...get('loose'), el: null }, ...els.map(el => ({ ...get(el.dataset.shape), el }))];
     N = Math.max(...Object.values(made).map(m => m.o.length));
     // Every object is padded to N cubes; the spare ones sit inside it with no size.
     for (const m of Object.values(made)) {
@@ -221,20 +264,23 @@
       order.forEach((at, i) => { const c = list[i % list.length]; d.set(i < list.length ? c : [c[0], c[1], c[2], 0, c[4]], at * 5); });
       m.b = buf(d);
     }
-    stops.forEach(s => s.b = made[s.k].b);
-    const seedB = buf(Float32Array.from({ length: N * 4 }, Math.random));
-    for (let i = 0; i < stops.length - 1; i++) {
-      const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
-      attr(meshB, 0, 3, 24, 0, 0); attr(meshB, 1, 3, 24, 12, 0);
-      attr(stops[i].b, 2, 3, 20, 0, 1); attr(stops[i].b, 3, 2, 20, 12, 1);
-      attr(stops[i + 1].b, 4, 3, 20, 0, 1); attr(stops[i + 1].b, 5, 2, 20, 12, 1);
-      attr(seedB, 6, 4, 16, 0, 1);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxB);
-      vaos.push(vao);
-    }
+    every.forEach(s => s.b = made[s.k].b); stops = shown();
+    seedB = buf(Float32Array.from({ length: N * 4 }, Math.random));
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
-    for (const s of stops) { const box = s.el?.querySelector('.side'); s.across = 0; if (box) box.addEventListener('scroll', () => s.across = box.scrollLeft / box.clientWidth, { passive: true }); }
+    for (const s of every) { const box = s.el?.querySelector('.side'); s.across = 0; if (box) box.addEventListener('scroll', () => s.across = box.scrollLeft / box.clientWidth, { passive: true }); }
     resize(); start = performance.now(); requestAnimationFrame(frame);
+  };
+
+  // One set of buffers for each pair of objects that follow each other, made when first needed.
+  const pair = (a, b) => {
+    const key = a.k + '>' + b.k; if (vaos[key]) return vaos[key];
+    const vao = vaos[key] = gl.createVertexArray(); gl.bindVertexArray(vao); cur = null;
+    attr(meshB, 0, 3, 24, 0, 0); attr(meshB, 1, 3, 24, 12, 0);
+    attr(a.b, 2, 3, 20, 0, 1); attr(a.b, 3, 2, 20, 12, 1);
+    attr(b.b, 4, 3, 20, 0, 1); attr(b.b, 5, 2, 20, 12, 1);
+    attr(seedB, 6, 4, 16, 0, 1);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxB);
+    return vao;
   };
 
   const measure = () => stops.forEach(s => s.top = s.el ? s.el.getBoundingClientRect().top + scrollY : 0);
@@ -253,9 +299,11 @@
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => ptr.ton = 0);
 
-  let start = 0, last = 0, fall = 0, speed = 0, lastY = scrollY, slow = 16, cur = -1, up = 0;
+  let start = 0, last = 0, fall = 0, speed = 0, lastY = scrollY, slow = 16, cur = null, last2 = null, up = 0;
   const lift = new Float32Array(6);
   BLOCKS.kick = (v = 1) => { speed += v; };
+  addEventListener('half', () => { if (every.length) { stops = shown(); measure(); } });
+  BLOCKS.swap = () => { if (last2 && !still) turnTo = { from: last2, since: performance.now() }; measure(); };
   BLOCKS.lift = i => { up = i; };
 
   function frame(now) {
@@ -275,10 +323,16 @@
       const p = (y + vh * (stops[j].late ? .5 : .92) - stops[j].top) / (vh * (stops[j].late ? .46 : .72));
       if (p > 0) { i = j - 1; t = Math.min(1, p); }
     }
-    const a = stops[i], b = stops[i + 1];
+    let a = stops[i], b = stops[i + 1];
+    if (turnTo) {
+      const k = (now - turnTo.since) / 1300, end = t > .5 ? b : a;
+      if (k < 1 && end !== turnTo.from) { a = turnTo.from; b = end; t = Math.max(0, k); } else turnTo = null;
+    }
+    last2 = t > .5 ? b : a;
+    if (turnTo) last2 = turnTo.from;
     const place = (s, l, r, f) => {
       // An object belongs to its section and rides up with it as it scrolls away.
-      const p = s.at(s.o), lean = still ? 0 : ptr.x / W * .25, gone = s.el ? (y - s.top) / vh * 2 * H : 0;
+      const p = s.at(s.o), lean = still ? 0 : ptr.x / W * .25, gone = s.el && !(turnTo && s === turnTo.from) ? (y - s.top) / vh * 2 * H : 0;
       gl.uniform4f(l, p.x - (s.across || 0) * 2 * W, p.y + (gone > 0 ? gone : wide ? gone * .25 : gone), 0, p.s);
       gl.uniform4f(r, (s.yaw || 0) + (s.sway || 0) * Math.sin(time * .5) + lean, s.roll || 0, (s.pitch || 0) - (still ? 0 : ptr.y / H * .1), s.loose ? 1 : 0);
       gl.uniform3f(f, s.dim || 1, s.layers || 0, s.hot || 0);
@@ -288,7 +342,7 @@
     gl.uniform1f(U.t, t); gl.uniform1f(U.time, time); gl.uniform1f(U.aspect, W / H); gl.uniform1f(U.fall, fall);
     gl.uniform2f(U.view, W, H); gl.uniform1f(U.f, 1 / Math.tan(FOV / 2)); gl.uniform3f(U.ptr, ptr.x, ptr.y, ptr.on * .6);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (cur !== i) { gl.bindVertexArray(vaos[i]); cur = i; }
+    const v = pair(a, b); if (cur !== v) { gl.bindVertexArray(v); cur = v; }
     gl.drawElementsInstanced(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0, N);
   }
   boot();

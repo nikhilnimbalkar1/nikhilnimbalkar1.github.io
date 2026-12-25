@@ -3,18 +3,45 @@ const inr = (n, d = 0) => '₹' + n.toLocaleString('en-IN', { minimumFractionDig
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- one half at a time: personal or work ---------- */
+const HALF = { personal: $('#personal'), work: $('#work') }, live = el => !el.closest('[hidden]');
+let half = '';
+const show = to => {
+  half = to; for (const k in HALF) HALF[k].hidden = k !== to;
+  const o = $('#other'), next = to === 'work' ? 'personal' : 'work'; o.href = '#' + next; o.textContent = next === 'work' ? 'See my work' : 'See my personal projects';
+  dispatchEvent(new Event('half'));
+};
+const visit = (id, smooth = true) => {
+  const el = document.getElementById(id) || $('header.hero'), to = el.closest('#personal, #work')?.id, y = scrollY;
+  if (!to || to === half) return el.scrollIntoView({ behavior: smooth && !calm ? 'smooth' : 'instant' });
+  if (y < innerHeight * .5 && smooth) { show(to); return el.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); }
+  // Deeper in the page the halves swap in place: the colour melts and the blocks rebuild.
+  dispatchEvent(new Event('swap')); show(to); el.scrollIntoView({ behavior: 'instant' }); BLOCKS.swap(); dispatchEvent(new Event('scroll'));
+  HALF[to].classList.remove('enter'); void HALF[to].offsetWidth; HALF[to].classList.add('enter');
+};
+{
+  const at = document.getElementById(location.hash.slice(1))?.closest('#personal, #work')?.id;
+  show(at || 'personal');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); const id = a.hash.slice(1); visit(id); if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+  });
+  addEventListener('popstate', () => visit(location.hash.slice(1), false));
+  if (location.hash) requestAnimationFrame(() => visit(location.hash.slice(1), false));
+}
+
 /* ---------- section dock, copy, screens ---------- */
 {
   const links = $$('.dock a'), ids = links.map(a => a.hash.slice(1));
   let was = null;
   const mark = () => {
     let on = '';
-    for (const id of ids) if (document.getElementById(id).getBoundingClientRect().top < innerHeight * .55) on = id;
+    for (const id of ids) { const el = document.getElementById(id); if (live(el) && el.getBoundingClientRect().top < innerHeight * .55) on = id; }
     if (on === was) return; was = on;
     links.forEach(a => a.hash.slice(1) === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     const a = links.find(a => a.hash.slice(1) === on), bar = $('.dock'); bar.scrollTo({ left: a ? a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2 : 0, behavior: calm ? 'auto' : 'smooth' });
   };
-  addEventListener('scroll', mark, { passive: true }); mark();
+  addEventListener('scroll', mark, { passive: true }); addEventListener('half', mark); mark();
   $('#copy').onclick = async e => {
     try { await navigator.clipboard.writeText('nsv.nimbalkar@gmail.com'); e.target.textContent = 'Copied'; }
     catch { getSelection().selectAllChildren($('.mail')); e.target.textContent = 'Selected'; }
@@ -25,9 +52,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- projects scroll sideways; one arrow walks through everything ---------- */
 {
-  const go = calm ? 'auto' : 'smooth', on = $('#on'), stops = $$('header.hero, main section, footer.end');
+  const go = calm ? 'auto' : 'smooth', on = $('#on'), every = $$('header.hero, main section, footer.end');
+  let stops = every.filter(live);
   const sides = new Map($$('.side').map(el => [el.closest('section'), { el, parts: [...el.children].filter(x => x.matches('.part')), tabs: [...el.closest('section').querySelectorAll('.parts button')], at: 0 }]));
-  const fit = p => { p.el.style.height = p.parts[p.at].offsetHeight + 'px'; };
+  const fit = p => { if (live(p.el)) p.el.style.height = p.parts[p.at].offsetHeight + 'px'; };
   const slide = (sec, k, smooth = go) => {
     const p = sides.get(sec); p.el.scrollTo({ left: k * p.el.clientWidth, behavior: smooth });
     if (Math.abs(sec.getBoundingClientRect().top) > 4) sec.scrollIntoView({ behavior: smooth });
@@ -55,6 +83,11 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     stops[k + 1].scrollIntoView({ behavior: go });
   };
   addEventListener('scroll', aim, { passive: true }); aim();
+  addEventListener('half', () => {
+    stops = every.filter(live);
+    for (const [sec, p] of sides) if (live(sec)) { p.at = 0; fit(p); p.el.scrollTo({ left: 0, behavior: 'instant' }); p.tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === 0)); }
+    aim();
+  });
   addEventListener('beforeprint', () => $$('.job details').forEach(d => { d.dataset.was = d.open; d.open = true; }));
   addEventListener('afterprint', () => $$('.job details').forEach(d => { d.open = d.dataset.was === 'true'; }));
 }
@@ -66,26 +99,33 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lab = ([r, g, b]) => { [r, g, b] = [r, g, b].map(lin); const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b); return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s]; };
   const rgb = ([L, a, b]) => { const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3; return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map(gam); };
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), ease = t => t * t * (3 - 2 * t);
-  const parts = $$('header.hero, main section, footer.end').map(el => ({ el, c: lab(getComputedStyle(el).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(Number)) }));
-  const root = document.documentElement, ground = $('#ground'), VIA = { 'hero>green': [122, 205, 158], 'green>clay': [92, 28, 62], 'ink>end': [198, 78, 28] };
-  const kind = el => ['hero', 'green', 'clay', 'blue', 'end'].find(k => el.classList.contains(k)) || 'ink';
+  const all = $$('header.hero, main section, footer.end').map(el => ({ el, c: lab(getComputedStyle(el).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(Number)) }));
+  const root = document.documentElement, ground = $('#ground'), VIA = { 'hero>ink': [92, 76, 226], 'blue>end': [190, 62, 96], 'green>clay': [92, 28, 62], 'ink>end': [198, 78, 28], 'plum>end': [204, 74, 44] };
+  const kind = el => ['hero', 'mint', 'green', 'clay', 'blue', 'plum', 'end'].find(k => el.classList.contains(k)) || 'ink';
   for (const k in VIA) VIA[k] = lab(VIA[k]);
-  let was = '';
+  let was = '', parts = all.filter(p => live(p.el)), now = parts[0].c, old = null, since = 0, spot = 'hero', through = null;
   const paint = () => {
-    const vh = innerHeight; let c = parts[0].c;
+    const vh = innerHeight; let c = parts[0].c, near = 'hero';
     for (let i = 1; i < parts.length; i++) {
       const p = Math.min(1, (vh * .9 - parts[i].el.getBoundingClientRect().top) / (vh * .75)); if (p <= 0) break;
+      if (p > .5) near = kind(parts[i].el);
       const t = ease(p), a = parts[i - 1].c, b = parts[i].c;
       // Some pairs would pass through grey or brown, so they go by way of a cleaner colour.
       const via = VIA[kind(parts[i - 1].el) + '>' + kind(parts[i].el)];
       c = via ? (t < .5 ? mix(a, via, t * 2) : mix(via, b, t * 2 - 1)) : mix(a, b, t);
     }
+    // After a swap the colour melts from the one before.
+    if (old) { const t = (performance.now() - since) / 900; if (t < 1) { const e = ease(t); through ??= [VIA['hero>ink'], spot === 'end' ? (near === 'mint' ? null : VIA['ink>end']) : 0].at(spot === 'end' ? 1 : 0); c = !through ? mix(old, c, e) : e < .5 ? mix(old, through, e * 2) : mix(through, c, e * 2 - 1); requestAnimationFrame(paint); } else old = null; }
+    if (!old) spot = near;
+    now = c;
     const v = rgb(c), css = `rgb(${v})`; if (css === was) return; was = css;
     const [R, G, B] = v.map(lin), dark = .2126 * R + .7152 * G + .0722 * B < .2;
     ground.style.background = css; root.style.background = css; root.style.setProperty('--ground', css);
     root.style.setProperty('--fg', dark ? '#fff' : '#15130c');
     root.style.setProperty('--hi', dark ? '#f7b52c' : '#15130c');
   };
+  addEventListener('swap', () => { if (!calm) { old = now; through = undefined; since = performance.now(); } });
+  addEventListener('half', () => { parts = all.filter(p => live(p.el)); paint(); });
   root.classList.add('flow');
   addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint);
   const tall = new ResizeObserver(paint); tall.observe(document.body); paint();
